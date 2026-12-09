@@ -298,12 +298,15 @@ un maestro frente a otra tradición. El número 1, «La segunda flecha» (el Bud
 
 | Dirección | Qué es |
 | --- | --- |
-| `/ecos-buda/` | Portada del número: encabezado de Ecos, sumario, qué es Ecos y suscripción |
+| `/ecos-buda/` | Portada del número: el gráfico de las dos flechas, una lectura de un minuto, la invitación al artículo y la suscripción |
 | `/ecos-buda/la-segunda-flecha/` | El artículo |
 | `/ecos-buda/gracias/` | Agradecimiento de la suscripción para quien navega sin guion (no sale en los buscadores) |
 
-- **Sin la cabecera ni el pie del sitio.** Así lo decidió Alex en diciembre de 2026: el encabezado es solo el
-  nombre de la revista y el pie es la suscripción. Torre D. Babel aparece como editor en la última línea.
+- **Sin la cabecera ni el pie del sitio, sobre blanco.** Así lo decidió Alex en diciembre de 2026: el
+  encabezado es solo el nombre de la revista y el pie es la suscripción. Torre D. Babel aparece como editor
+  en la última línea, junto con la periodicidad, el número, la licencia y el correo de correcciones.
+- **La portada es corta.** Primero un gráfico; después una lectura de un minuto que deje una reflexión a
+  quien no siga leyendo, y una invitación al artículo para quien quiera ir a fondo.
 - **Cada número tiene el aspecto de la cultura que visita.** El número 1 usa el blanco de algodón, el añil,
   la laca y el oro de la India antigua. El nombre ECOS va en Imbue, la didona condensada libre más cercana a
   la letra del logo TORRE·D·BABEL.

@@ -1,7 +1,7 @@
 ---
 // Plantilla de Ecos, la revista de divulgación filosófica de Torre D. Babel (torredbabel.com/ecos-<número>/).
-// Por decisión de diciembre de 2026, Ecos no lleva la cabecera ni el pie del sitio: el encabezado es solo
-// el nombre de la revista y el pie es la suscripción. El interior de cada número lleva el mundo visual de la
+// Por decisión de diciembre de 2026, Ecos no lleva la cabecera ni el pie del sitio: va sobre blanco, el
+// encabezado es solo el nombre de la revista y el pie es la suscripción. El interior de cada número lleva el mundo visual de la
 // cultura que visita. El estilo y el cuerpo llegan tal como se publicaron en el artefacto (src/ecos/<número>/);
 // las letras las aloja el sitio y las importa cada página.
 import { SITIO } from '../sitio';
@@ -18,7 +18,7 @@ interface Props {
   /** false en páginas que no deben salir en los buscadores (la de gracias). */
   indexar?: boolean;
 }
-const { titulo, descripcion, estilo, tema = '#12112b', tipo = 'website', fecha, imagen = '/ecos-buda/compartir.png', indexar = true } = Astro.props;
+const { titulo, descripcion, estilo, tema = '#ffffff', tipo = 'website', fecha, imagen = '/ecos-buda/compartir.png', indexar = true } = Astro.props;
 const canonica = new URL(Astro.url.pathname, Astro.site);
 const imagenAbsoluta = new URL(imagen, Astro.site);
 const editor = { '@type': 'Organization', name: SITIO.razonSocial, url: Astro.site?.toString() };

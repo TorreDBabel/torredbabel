@@ -1,25 +1,21 @@
 ---
-// Ecos, número 1 (el Buda y los filósofos): portada del número, con el sumario, qué es Ecos y la suscripción.
+// Ecos, número 1 (el Buda y los filósofos): portada corta, sobre blanco. Primero el gráfico de las dos flechas;
+// después, una lectura de un minuto que deja una reflexión, la invitación al artículo y la suscripción.
 // Copia del artefacto «Ecos · Revista de divulgación filosófica» (https://claude.ai/artifact/GGxNXi6hLQt8A8bRxdcyMP).
 import Ecos from '../../layouts/Ecos.astro';
 import '@fontsource-variable/imbue/opsz.css';
-import '@fontsource/bitter/300.css';
-import '@fontsource/bitter/400.css';
-import '@fontsource/bitter/300-italic.css';
-import '@fontsource/outfit/300.css';
-import '@fontsource/outfit/400.css';
-import '@fontsource/outfit/500.css';
-import '@fontsource/chivo-mono/400.css';
 import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
 import '@fontsource/instrument-sans/500.css';
 import '@fontsource/instrument-sans/600.css';
 import '@fontsource/spectral/400.css';
+import '@fontsource/spectral/500.css';
 import estilo from '../../ecos/buda/portada.css?raw';
 import cuerpo from '../../ecos/buda/portada.html?raw';
 ---
 <Ecos
   titulo="Ecos · Revista de divulgación filosófica · Torre D. Babel"
-  descripcion="Ecos, revista de divulgación filosófica de Torre D. Babel. Número 1: La segunda flecha, el Buda y Epicteto ante el dolor."
+  descripcion="Ecos, revista de divulgación filosófica de Torre D. Babel. Número 1: La segunda flecha, una lectura de un minuto sobre el dolor y lo que le añadimos."
   estilo={estilo}
 >
   <Fragment set:html={cuerpo} />
