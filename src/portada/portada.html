@@ -1,3 +1,4 @@
+<div class="p-progreso" aria-hidden="true"><span></span></div>
 <a class="p-salto" href="#contenido">Saltar al contenido</a>
 
 <header class="p-cabeza">
@@ -140,12 +141,21 @@
 </footer>
 
 <script>
-// Torre D. Babel · portada. El gráfico del héroe se anima solo con CSS, una vez. Este guion solo hace que lo de
-// abajo aparezca al llegar. Sin guion, o si el lector pidió menos movimiento, todo está a la vista desde el comienzo.
+// Torre D. Babel · portada. El gráfico del héroe se anima solo con CSS, una vez. Este guion llena la barra de lectura
+// y hace que lo de abajo aparezca al llegar. Sin guion, o si el lector pidió menos movimiento, todo está a la vista.
 (() => {
-  document.documentElement.lang = 'es';
+  const raiz = document.documentElement;
+  raiz.lang = 'es';
+  // La barra de lectura: se llena a medida que se baja, en cualquier navegador y aunque el lector pida menos movimiento.
+  const barra = document.querySelector('.p-progreso');
+  if (barra) {
+    let pendiente = false;
+    const medir = () => { pendiente = false; const max = raiz.scrollHeight - innerHeight; barra.style.setProperty('--avance', max > 0 ? Math.min(1, Math.max(0, scrollY / max)).toFixed(4) : 0); };
+    const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(medir); } };
+    addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir); addEventListener('load', pedir); medir();
+  }
   if (!('IntersectionObserver' in window) || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
-  document.documentElement.classList.add('revela');
+  raiz.classList.add('revela');
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
   document.querySelectorAll('[data-revela]').forEach(el => { if (el.getBoundingClientRect().top > innerHeight * .88) { el.classList.add('por-revelar'); io.observe(el); } });
   addEventListener('beforeprint', () => document.querySelectorAll('.por-revelar').forEach(el => el.classList.add('visto')));

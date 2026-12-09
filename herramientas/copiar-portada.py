@@ -17,7 +17,7 @@ html = Path(sys.argv[1]).read_text()
 m = re.search(r'\n<style>\n(.*?)\n</style>\n', html, re.S)
 assert m, 'no encontré el <style> de la página'
 css = m.group(1).replace('url(torre.png)', 'url(/marcas/torre.png)').replace('url(firma.png)', 'url(/marcas/firma.png)')
-cuerpo = html[html.index('<a class="p-salto"'):].rstrip() + '\n'
+cuerpo = html[m.end():].lstrip('\n').rstrip() + '\n'  # todo lo que sigue a la hoja de estilos
 cuerpo = cuerpo.replace('href="https://torredbabel.com/', 'href="/')
 assert 'https://torredbabel.com' not in cuerpo
 

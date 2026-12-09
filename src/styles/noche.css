@@ -1,6 +1,7 @@
-/* Copia exacta del estilo del artefacto aprobado «Torre D. Babel · Noche clara»
-   (https://claude.ai/artifact/HFjH4CdTu5KDdfQRmXSPDA). Solo cambian las rutas de los logos (/marcas/).
-   La usan /datosyprocesos y las páginas de /contacto/. */
+/* El registro Noche clara de las páginas de /contacto/ (src/layouts/NocheMarco.astro).
+   Es el estilo que tuvo la lectura a fondo hasta diciembre de 2026 (versión 6 del artefacto
+   https://claude.ai/artifact/HFjH4CdTu5KDdfQRmXSPDA); desde entonces /datosyprocesos usa su propia hoja,
+   src/styles/datosyprocesos.css, y esta ya no se regenera desde el artefacto. */
 
 /* Torre D. Babel · Home en el registro 7, NOCHE CLARA (oscuro por elección: un solo mundo visual).
    Diseño: un cielo vivo detrás de la página; columna de lectura de 650 px; figuras que salen a 1200 px.

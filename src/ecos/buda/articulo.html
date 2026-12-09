@@ -1,3 +1,4 @@
+<div class="e-progreso" aria-hidden="true"><span></span></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="o-medallon" viewBox="-50 -50 100 100">
     <circle r="47" fill="none" stroke="#c39a45" stroke-width="1"/>
@@ -356,4 +357,16 @@
     p.after(nota);
   });
 }
+</script>
+<script>
+// Hilo de lectura: se llena a medida que se baja, en cualquier navegador y aunque el lector pida menos movimiento.
+(() => {
+  const barra = document.querySelector('.e-progreso');
+  if (!barra) return;
+  const raiz = document.documentElement;
+  let pendiente = false;
+  const medir = () => { pendiente = false; const max = raiz.scrollHeight - innerHeight; barra.style.setProperty('--avance', max > 0 ? Math.min(1, Math.max(0, scrollY / max)).toFixed(4) : 0); };
+  const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(medir); } };
+  addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir); addEventListener('load', pedir); medir();
+})();
 </script>
