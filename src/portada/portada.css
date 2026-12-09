@@ -26,6 +26,9 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--azul);outline-offset:3px;border-radius:2px}
 h1,h2,h3,h4{text-wrap:balance}
 p{text-wrap:pretty}
+/* La barra de lectura: la llena el guion según lo que se ha bajado */
+.p-progreso{position:fixed;inset:0 0 auto 0;z-index:9;height:3px;pointer-events:none}
+.p-progreso span{display:block;height:100%;background:var(--azul);transform-origin:0 50%;transform:scaleX(var(--avance,0))}
 .p-salto{position:absolute;left:1rem;top:-6rem;z-index:5;padding:.6rem 1rem;background:var(--tinta);color:var(--papel);font:500 1rem/1 var(--sans);text-decoration:none}
 .p-salto:focus{top:1rem}
 
@@ -213,7 +216,7 @@ p{text-wrap:pretty}
 }
 
 @media print{
-  .p-salto,.p-acciones,.p-menu,.p-leer{display:none!important}
+  .p-progreso,.p-salto,.p-acciones,.p-menu,.p-leer{display:none!important}
   .p-tarjeta,.p-linea{box-shadow:none}
   .p-pie{background:none;color:var(--tinta)}
 }

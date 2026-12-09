@@ -1,15 +1,14 @@
 ---
-// /datosyprocesos: la lectura a fondo de Torre D. Babel, en el registro Noche clara. A ella invita la portada.
-// El marcado, el estilo (src/styles/noche.css) y el guion son copia exacta del artefacto aprobado
-// https://claude.ai/artifact/HFjH4CdTu5KDdfQRmXSPDA; se regenera con herramientas/copiar-noche.py.
+// /datosyprocesos: la lectura a fondo de Torre D. Babel, en el registro claro de la portada. A ella invita la portada.
+// El marcado, el estilo (src/styles/datosyprocesos.css) y el guion son copia exacta del artefacto
+// https://claude.ai/artifact/HFjH4CdTu5KDdfQRmXSPDA; se regenera con herramientas/copiar-datos.py.
 // Diferencias con el artefacto: el logo lleva a la portada, los enlaces a Artículos y Demos son internos,
 // los logos salen de /marcas/ y el formulario de contacto vive en src/components/Formulario.astro.
-import Noche from '../layouts/Noche.astro';
+import Lectura from '../layouts/Lectura.astro';
 import Formulario from '../components/Formulario.astro';
 ---
-<Noche titulo="Datos y procesos" descripcion="La lectura a fondo: seis preguntas para saber por dónde empezar, las dos líneas de Torre D. Babel —aprovechar los datos y optimizar procesos productivos— y la norma que las une.">
-<div class="progreso" aria-hidden="true"></div>
-<canvas class="cielo" aria-hidden="true"></canvas>
+<Lectura titulo="Datos y procesos" descripcion="La lectura a fondo: seis preguntas para saber por dónde empezar, las dos líneas de Torre D. Babel —aprovechar los datos y optimizar procesos productivos— y la norma que las une.">
+<div class="progreso" aria-hidden="true"><span></span></div>
 <a class="salto" href="#contenido">Saltar al contenido</a>
 
 <div class="r-noche">
@@ -32,29 +31,26 @@ import Formulario from '../components/Formulario.astro';
 <main id="contenido" class="libro">
 
 <section class="apertura" aria-label="Apertura">
-  <div class="apertura-escena">
-
-    <div class="apertura-copia activa" data-paso="1">
-      <p>Cada día, su organización enciende <mark class="marca-a">miles de datos</mark>: <mark class="marca-a">pedidos</mark>, <mark class="marca-a">facturas</mark>, <mark class="marca-a">pagos</mark>, <mark class="marca-a">inventarios</mark>, <mark class="marca-a">correos</mark> y <mark class="marca-a">reportes</mark>. <mark class="marca-a">Todos brillan igual</mark>, y por eso <mark class="marca-a">ninguno orienta</mark>.</p>
-      <p class="apertura-pie">Así se ve un cielo de datos sin ordenar. ¿Hacia dónde miraría usted primero?</p>
-      <p class="apertura-bajar" aria-hidden="true">Baje despacio</p>
-    </div>
-
-    <div class="apertura-copia" data-paso="2">
-      <p>Cada día, su organización enciende <mark class="marca-c">miles de datos</mark>: pedidos, facturas, pagos, inventarios, correos y reportes. Todos <mark class="marca-a">brillan igual</mark>, y por eso ninguno <mark class="marca-b">orienta</mark>.</p>
-      <p class="apertura-pie">Tres cosas distintas: lo que ya existe, lo que sobra y lo que falta.</p>
-    </div>
-
-    <div class="apertura-copia" data-paso="3">
-      <p>Cada día, su organización enciende <mark class="marca-c">miles de datos</mark>: pedidos, facturas, pagos, inventarios, correos y reportes. Todos <mark class="marca-a">brillan igual</mark>, y por eso ninguno <mark class="marca-b">orienta</mark>. <span class="giro">Pero cada dato es la huella de un paso, y quien ordena los pasos encuentra el norte.</span></p>
-      <p class="apertura-pie">En esta página, el <mark class="marca-a">oro</mark> marca lo que se va; el <mark class="marca-b">azul</mark>, lo que llega; el <mark class="marca-c">blanco</mark>, lo que ya existe y se queda. El verde subraya el giro.</p>
-    </div>
-
-  </div>
-  <div class="apertura-disparadores" aria-hidden="true">
-    <div class="apertura-disparador" data-paso="1"></div>
-    <div class="apertura-disparador" data-paso="2"></div>
-    <div class="apertura-disparador" data-paso="3"></div>
+  <figure class="apertura-figura">
+    <svg viewBox="0 0 640 560" role="img" aria-label="Puntos dorados sueltos alrededor de una torre de puntos en tinta, levantada sobre un camino; en la cima, una estrella azul.">
+      <path class="cuerpo" d="M171.5 490 L171.5 422.1 L204.2 422.1 L204.2 354.1 L236.9 354.1 L236.9 286.2 L269.4 286.2 L269.4 218.3 L320 218.3 L370.6 218.3 L370.6 286.2 L403.1 286.2 L403.1 354.1 L435.8 354.1 L435.8 422.1 L468.5 422.1 L468.5 490 Z"/>
+      <path class="piso-linea" d="M204.2 422.1H435.8"/><path class="piso-linea" d="M236.9 354.1H403.1"/><path class="piso-linea" d="M269.4 286.2H370.6"/>
+      <path class="camino-linea" d="M24 490H616"/>
+      <path class="silueta" d="M171.5 490 L171.5 422.1 L204.2 422.1 L204.2 354.1 L236.9 354.1 L236.9 286.2 L269.4 286.2 L269.4 218.3 L320 218.3 L370.6 218.3 L370.6 286.2 L403.1 286.2 L403.1 354.1 L435.8 354.1 L435.8 422.1 L468.5 422.1 L468.5 490"/>
+      <path class="hilo" d="M320 218.3V161.6"/>
+      <g class="sueltos"><circle class="suelto" cx="40.3" cy="222.3" r="4.6" opacity="0.91"/><circle class="suelto" cx="588.1" cy="281.9" r="2.8" opacity="0.73"/><circle class="suelto" cx="113.7" cy="396.6" r="4.8" opacity="0.93"/><circle class="suelto" cx="609.6" cy="248.7" r="2.8" opacity="0.73"/><circle class="suelto" cx="517.6" cy="424.8" r="3.8" opacity="0.83"/><circle class="suelto" cx="417.7" cy="146.5" r="4.1" opacity="0.86"/><circle class="suelto" cx="337.6" cy="29.2" r="3.5" opacity="0.80"/><circle class="suelto" cx="204.2" cy="172.6" r="3.4" opacity="0.79"/><circle class="suelto" cx="511.1" cy="194.6" r="4.5" opacity="0.90"/><circle class="suelto" cx="572.8" cy="438.6" r="2.7" opacity="0.72"/><circle class="suelto" cx="99.3" cy="243.5" r="4.7" opacity="0.92"/><circle class="suelto" cx="465.7" cy="45.1" r="3.5" opacity="0.80"/><circle class="suelto" cx="142.7" cy="266.7" r="4.0" opacity="0.85"/><circle class="suelto" cx="542" cy="238.4" r="4.0" opacity="0.85"/><circle class="suelto" cx="172.4" cy="104.4" r="2.8" opacity="0.73"/><circle class="suelto" cx="21.5" cy="90.5" r="4.2" opacity="0.87"/><circle class="suelto" cx="367.5" cy="55.9" r="3.3" opacity="0.78"/><circle class="suelto" cx="571.6" cy="360.4" r="4.6" opacity="0.91"/><circle class="suelto" cx="129.3" cy="190.6" r="4.7" opacity="0.92"/><circle class="suelto" cx="523.4" cy="323.2" r="4.0" opacity="0.85"/><circle class="suelto" cx="53.2" cy="177.5" r="3.3" opacity="0.78"/><circle class="suelto" cx="565.6" cy="205.7" r="4.4" opacity="0.89"/><circle class="suelto" cx="50.7" cy="135" r="4.2" opacity="0.87"/><circle class="suelto" cx="603.2" cy="400.7" r="2.8" opacity="0.73"/><circle class="suelto" cx="144.4" cy="152" r="2.9" opacity="0.74"/><circle class="suelto" cx="531.4" cy="26.4" r="4.5" opacity="0.90"/></g>
+      <g><circle class="dato" cx="40" cy="490" r="4.2"/><circle class="dato" cx="68" cy="490" r="4.2"/><circle class="dato" cx="96" cy="490" r="4.2"/><circle class="dato" cx="124" cy="490" r="4.2"/><circle class="dato" cx="152" cy="490" r="4.2"/><circle class="dato" cx="488" cy="490" r="4.2"/><circle class="dato" cx="516" cy="490" r="4.2"/><circle class="dato" cx="544" cy="490" r="4.2"/><circle class="dato" cx="572" cy="490" r="4.2"/><circle class="dato" cx="600" cy="490" r="4.2"/><circle class="dato" cx="171.5" cy="490" r="5"/><circle class="dato" cx="171.5" cy="422.1" r="5"/><circle class="dato" cx="204.2" cy="422.1" r="5"/><circle class="dato" cx="204.2" cy="354.1" r="5"/><circle class="dato" cx="236.9" cy="354.1" r="5"/><circle class="dato" cx="236.9" cy="286.2" r="5"/><circle class="dato" cx="269.4" cy="286.2" r="5"/><circle class="dato" cx="269.4" cy="218.3" r="5"/><circle class="dato" cx="320" cy="218.3" r="5"/><circle class="dato" cx="370.6" cy="218.3" r="5"/><circle class="dato" cx="370.6" cy="286.2" r="5"/><circle class="dato" cx="403.1" cy="286.2" r="5"/><circle class="dato" cx="403.1" cy="354.1" r="5"/><circle class="dato" cx="435.8" cy="354.1" r="5"/><circle class="dato" cx="435.8" cy="422.1" r="5"/><circle class="dato" cx="468.5" cy="422.1" r="5"/><circle class="dato" cx="468.5" cy="490" r="5"/><circle class="dato" cx="206" cy="456" r="4.2"/><circle class="dato" cx="238.6" cy="456" r="4.2"/><circle class="dato" cx="271.1" cy="456" r="4.2"/><circle class="dato" cx="303.7" cy="456" r="4.2"/><circle class="dato" cx="336.3" cy="456" r="4.2"/><circle class="dato" cx="368.9" cy="456" r="4.2"/><circle class="dato" cx="401.4" cy="456" r="4.2"/><circle class="dato" cx="434" cy="456" r="4.2"/><circle class="dato" cx="238" cy="388" r="4.2"/><circle class="dato" cx="270.8" cy="388" r="4.2"/><circle class="dato" cx="303.6" cy="388" r="4.2"/><circle class="dato" cx="336.4" cy="388" r="4.2"/><circle class="dato" cx="369.2" cy="388" r="4.2"/><circle class="dato" cx="402" cy="388" r="4.2"/><circle class="dato" cx="270" cy="320" r="4.2"/><circle class="dato" cx="303.3" cy="320" r="4.2"/><circle class="dato" cx="336.7" cy="320" r="4.2"/><circle class="dato" cx="370" cy="320" r="4.2"/><circle class="dato" cx="304" cy="252" r="4.2"/><circle class="dato" cx="336" cy="252" r="4.2"/></g>
+      <circle class="halo" cx="320" cy="139.6" r="27"/>
+      <path class="estrella" d="M320 121.6L323.8 135.9L338 139.6L323.8 143.4L320 157.6L316.2 143.4L302 139.6L316.2 135.9Z"/>
+      <text class="nombre nombre-oro" x="24" y="40">RUIDO</text>
+      <text class="nombre" x="40" y="528">CAMINO</text>
+      <text class="nombre" x="160" y="420" text-anchor="end">DATOS</text>
+      <text class="nombre nombre-azul" x="356" y="146.6">DECISIÓN</text>
+    </svg>
+  </figure>
+  <div class="apertura-copia">
+    <p>Cada día, su organización enciende <mark class="marca-c">miles de datos</mark>: pedidos, facturas, pagos, inventarios, correos y reportes. Todos <mark class="marca-a">brillan igual</mark>, y por eso ninguno <mark class="marca-b">orienta</mark>. <span class="giro">Pero cada dato es la huella de un paso, y quien ordena los pasos encuentra el norte.</span></p>
+    <p class="apertura-pie">En esta página, el <mark class="marca-a">oro</mark> marca lo que se va; el <mark class="marca-b">azul</mark>, lo que llega; la <mark class="marca-c">tinta</mark>, lo que ya existe y se queda. El verde subraya el giro.</p>
   </div>
 </section>
 
@@ -153,7 +149,7 @@ import Formulario from '../components/Formulario.astro';
     <div class="recorrido-escena torre-escena">
       <div class="figura-cabeza atenuable">
         <h3 class="figura-titulo" id="f-torre">Cada piso sostiene al de arriba, y cada uno responde una pregunta</h3>
-        <p class="figura-clave">Cada piso es un oficio. En <mark class="marca-a">oro</mark>, lo que deja de hacerse a mano; en <mark class="marca-b">azul</mark>, lo que el piso entrega; en <mark class="marca-c">blanco</mark>, lo que ya era suyo y se queda.</p>
+        <p class="figura-clave">Cada piso es un oficio. En <mark class="marca-a">oro</mark>, lo que deja de hacerse a mano; en <mark class="marca-b">azul</mark>, lo que el piso entrega; en <mark class="marca-c">tinta</mark>, lo que ya era suyo y se queda.</p>
       </div>
       <ol class="torre">
         <li class="piso atenuable" data-t="p1" style="--ancho:100%">
@@ -211,7 +207,7 @@ import Formulario from '../components/Formulario.astro';
 <figure class="figura" aria-labelledby="f-cielo">
   <div class="figura-cabeza">
     <h3 class="figura-titulo" id="f-cielo">Unimos las estrellas que su cielo ya tiene</h3>
-    <p class="figura-clave">Cada punto <mark class="marca-c">blanco</mark> es una herramienta que suele haber en una organización; cada línea, una conexión que construimos. En el centro, en <mark class="marca-b">azul</mark>, la lengua común que llega. Ninguna herramienta se reemplaza.</p>
+    <p class="figura-clave">Cada punto en <mark class="marca-c">tinta</mark> es una herramienta que suele haber en una organización; cada línea, una conexión que construimos. En el centro, en <mark class="marca-b">azul</mark>, la lengua común que llega. Ninguna herramienta se reemplaza.</p>
   </div>
   <div class="cielo-figura">
     <svg class="cielo-ancho" viewBox="0 0 1000 540" role="img" aria-labelledby="f-cielo d-cielo">
@@ -348,7 +344,7 @@ import Formulario from '../components/Formulario.astro';
 <figure class="figura" aria-labelledby="f-camino">
   <div class="figura-cabeza">
     <h3 class="figura-titulo" id="f-camino">El camino se traza en seis tramos, y en el quinto nace el dato</h3>
-    <p class="figura-clave">Cada tramo responde una pregunta con herramientas de la ingeniería de producción. En <mark class="marca-a">oro</mark>, lo que se va; en <mark class="marca-b">azul</mark>, lo que llega; en <mark class="marca-c">blanco</mark>, lo que ya era suyo y se queda.</p>
+    <p class="figura-clave">Cada tramo responde una pregunta con herramientas de la ingeniería de producción. En <mark class="marca-a">oro</mark>, lo que se va; en <mark class="marca-b">azul</mark>, lo que llega; en <mark class="marca-c">tinta</mark>, lo que ya era suyo y se queda.</p>
   </div>
   <ol class="camino">
     <li class="tramo">
@@ -501,7 +497,7 @@ import Formulario from '../components/Formulario.astro';
 <Formulario />
 
 <section class="columna">
-  <p style="margin-top:5rem">Vuelva al cielo del principio: miles de puntos que brillaban igual. Ninguno se borró. Ahora cada uno tiene detrás el paso que lo produjo, una lengua común que lo nombra y una torre desde donde mirarlo.</p>
+  <p style="margin-top:5rem">Vuelva al dibujo del principio: miles de puntos que brillaban igual. Ninguno se borró. Ahora cada uno tiene detrás el paso que lo produjo, una lengua común que lo nombra y una torre desde donde mirarlo.</p>
   <p class="aforismo">Primero el camino, después el dato y, al final, la decisión.</p>
 </section>
 
@@ -534,8 +530,8 @@ import Formulario from '../components/Formulario.astro';
     <p>Se usan solo los necesarios, con autorización y para una finalidad dicha, conforme a la Ley Estatutaria 1581 de 2012 de protección de datos personales. En temas sensibles se trabaja con datos agregados o anonimizados. Lo que usted escriba en el formulario de contacto se usa solo para responderle.</p>
   </details>
   <details>
-    <summary>¿Qué son los puntos del cielo?</summary>
-    <p>Son ilustrativos: no representan datos de ninguna organización. Se dibujan siempre con la misma semilla, y los que forman la torre son siempre los mismos. Si su equipo pidió menos movimiento, el cielo se queda quieto.</p>
+    <summary>¿Qué son los puntos del dibujo inicial?</summary>
+    <p>Son ilustrativos: no representan datos de ninguna organización. Los dorados son el ruido que se va; los de tinta, los datos que ya eran suyos, puestos en orden sobre un camino; la estrella azul, la decisión que llega.</p>
   </details>
   <details>
     <summary>¿De dónde salen las citas?</summary>
@@ -561,15 +557,23 @@ import Formulario from '../components/Formulario.astro';
 </div>
 
 <script is:inline>
-// Torre D. Babel · transiciones. Sin este guion la página se lee completa y marcada.
+// Torre D. Babel · Datos y procesos. Todo está quieto y completo desde el comienzo: nada espera a que el lector
+// baje. El guion atiende la pregunta de las seis respuestas y la barra que muestra cuánto se ha leído.
 (() => {
   const raiz = document.documentElement;
   raiz.classList.add('js'); raiz.lang = 'es';
-  const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
 
-  // 0. La pregunta: seis respuestas, un puntaje y una ruta. Nada sale de la página;
+  // La barra de lectura: se llena a medida que se baja, en cualquier navegador y aunque el lector pida menos movimiento.
+  const barra = document.querySelector('.progreso');
+  if (barra) {
+    let pendiente = false;
+    const medir = () => { pendiente = false; const max = raiz.scrollHeight - innerHeight; barra.style.setProperty('--avance', max > 0 ? Math.min(1, Math.max(0, scrollY / max)).toFixed(4) : 0); };
+    const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(medir); } };
+    addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir); addEventListener('load', pedir); medir();
+  }
+
+  // La pregunta: seis respuestas, un puntaje y una ruta. Nada sale de la página;
   //    solo si el lector lo pide, el resumen se copia en el formulario de contacto.
   const madurez = document.getElementById('madurez');
   if (madurez) {
@@ -627,171 +631,6 @@ import Formulario from '../components/Formulario.astro';
     });
     caja.hidden = false; pintar();
   }
-
-  if (!('IntersectionObserver' in window)) return;
-
-  const cruzo = (lista, linea, rect) => { let a = null; for (const x of lista) if (rect(x).top < linea) a = x; return a; };
-  const tareas = []; let pendiente = false;
-  const programar = () => { if (pendiente) return; pendiente = true; requestAnimationFrame(() => { pendiente = false; tareas.forEach(t => t()); }); };
-  addEventListener('scroll', programar, { passive: true }); addEventListener('resize', programar);
-
-  // 1. Apertura: la copia activa es la del último disparador que cruzó la mitad de la pantalla.
-  const ap = document.querySelector('.apertura');
-  if (ap) {
-    ap.classList.add('viva');
-    const copias = ap.querySelectorAll('.apertura-copia'), disp = [...ap.querySelectorAll('.apertura-disparador')];
-    tareas.push(() => {
-      const d = cruzo(disp, innerHeight * .5, x => x.getBoundingClientRect()), n = d ? d.dataset.paso : '1';
-      if (ap.dataset.estado === n) return;
-      ap.dataset.estado = n; copias.forEach(c => c.classList.toggle('activa', c.dataset.paso === n));
-    });
-  }
-
-  // 2. La torre: en pantallas anchas la torre queda fija y se enciende el piso de la última tarjeta que cruzó la línea.
-  //    En pantallas angostas la torre se ve entera y las tarjetas van en fila debajo.
-  const ancho = matchMedia('(min-width: 960px)');
-  document.querySelectorAll('.recorrido').forEach(rec => {
-    const piezas = rec.querySelectorAll('[data-t]'), cabeza = rec.querySelector('.figura-cabeza');
-    const escena = rec.querySelector('.recorrido-escena'), pasos = [...rec.querySelectorAll('.recorrido-paso')];
-    const medir = () => rec.style.setProperty('--alto-escena', escena.offsetHeight + 'px');
-    const tarjeta = p => p.querySelector('.paso').getBoundingClientRect();
-    const aplicar = (paso, fin) => {
-      const clave = fin ? 'fin' : (paso ? paso.dataset.n : '');
-      if ((rec.dataset.paso || '') === clave) return;
-      const foco = paso ? paso.dataset.foco.split(' ') : null, lazos = paso && paso.dataset.lazo ? paso.dataset.lazo.split(' ') : [];
-      piezas.forEach(p => { p.classList.toggle('atenuado', !!foco && !foco.includes(p.dataset.t)); p.classList.toggle('con-lazo', lazos.includes(p.dataset.t)); });
-      if (cabeza) cabeza.classList.toggle('atenuado', !!foco);
-      if (clave) rec.dataset.paso = clave; else delete rec.dataset.paso;
-    };
-    const activar = () => {
-      if (ancho.matches) { rec.classList.add('vivo'); medir(); }
-      else { rec.classList.remove('vivo'); delete rec.dataset.paso; piezas.forEach(p => p.classList.remove('atenuado', 'con-lazo')); if (cabeza) cabeza.classList.remove('atenuado'); }
-    };
-    activar(); ancho.addEventListener('change', () => { activar(); programar(); });
-    addEventListener('resize', () => { if (rec.classList.contains('vivo')) medir(); });
-    if (document.fonts) document.fonts.ready.then(() => { if (rec.classList.contains('vivo')) medir(); });
-    tareas.push(() => {
-      if (!rec.classList.contains('vivo')) return;
-      const linea = innerHeight * .5, actual = cruzo(pasos, linea, tarjeta), ultimo = pasos[pasos.length - 1];
-      if (actual === ultimo && tarjeta(ultimo).bottom < linea - innerHeight * .2) aplicar(null, true); else aplicar(actual);
-    });
-  });
-
-  // 3. La constelación se dibuja al llegar; lo que ya se ve al cargar aparece dibujado.
-  const dibujo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('por-dibujar'); dibujo.unobserve(e.target); } }), { rootMargin: '0px 0px -20% 0px' });
-  if (!quieto()) document.querySelectorAll('.cielo-figura').forEach(f => { if (f.getBoundingClientRect().top > innerHeight * .8) { f.classList.add('por-dibujar'); dibujo.observe(f); } });
-
-  // 4. El cielo: puntos que brillan igual, tres que se encienden y una torre que se arma con ellos.
-  const lienzo = document.querySelector('.cielo');
-  const ctx = lienzo && lienzo.getContext && lienzo.getContext('2d');
-  if (ctx && ap) {
-    let semilla = 20261009;
-    const azar = () => { semilla |= 0; semilla = semilla + 0x6D2B79F5 | 0; let t = Math.imul(semilla ^ semilla >>> 15, 1 | semilla); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-    const ORO = [254, 191, 50], AZUL = [79, 138, 251], BLANCO = [220, 221, 240];
-    const mezcla = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
-    const suave = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    const recorta = v => Math.max(0, Math.min(1, v));
-    // La silueta escalonada de la torre, en coordenadas de 0 a 1; el último punto es la estrella del norte.
-    const silueta = [[0,1],[0,.81],[.11,.81],[.11,.62],[.22,.62],[.22,.43],[.33,.43],[.33,.24],[.5,.24],[.67,.24],[.67,.43],[.78,.43],[.78,.62],[.89,.62],[.89,.81],[1,.81],[1,1]];
-    const norte = [.5, .02];
-    const estrellas = [], torre = [];
-    // Un cielo con su franja: cuatro de cada diez puntos caen sobre una banda diagonal, como la Vía Láctea.
-    const gauss = () => { let s = 0; for (let k = 0; k < 4; k++) s += azar(); return (s - 2) / 2; };
-    for (let i = 0; i < 340; i++) {
-      let x = azar(), y = azar();
-      if (azar() < .4) { x = azar(); y = .8 - .62 * x + gauss() * .2; }
-      const grande = azar() < .05;
-      estrellas.push({ x, y: ((y % 1) + 1) % 1, r: grande ? 1.7 + azar() * .9 : .5 + Math.pow(azar(), 2) * 1.5, a: .45 + azar() * .55, v: .5 + azar() * 1.8, f: azar() * 6.28, halo: grande });
-    }
-    for (const p of [...silueta, norte]) torre.push({ x: .06 + azar() * .88, y: .08 + azar() * .84, tx: p[0], ty: p[1], r: 1.2 + azar() * .8, a: .7 + azar() * .3, f: azar() * 6.28 });
-    let W = 0, H = 0, cuantas = 0, p2 = 0, p3 = 0, ultimo = 0, vivo = true;
-    const medir = () => {
-      const dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
-      lienzo.width = Math.round(W * dpr); lienzo.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cuantas = Math.round(Math.min(340, Math.max(130, W * H / 4200)));
-    };
-    // La torre se dibuja en el espacio que deja libre el texto de la apertura: a la derecha en pantallas anchas, arriba en las angostas.
-    const copiasCielo = [...ap.querySelectorAll('.apertura-copia')], escenaCielo = ap.querySelector('.apertura-escena');
-    const caja = () => {
-      const rs = copiasCielo.map(c => c.getBoundingClientRect()), esc = escenaCielo.getBoundingClientRect();
-      if (W >= 900) {
-        const izq = Math.max(...rs.map(r => r.right)) + 40, der = W - 40;
-        let h = esc.height * .58, w = h * .78;
-        if (w > der - izq) { w = Math.max(0, der - izq); h = w / .78; }
-        return { x: izq + (der - izq - w) / 2, y: esc.top + esc.height / 2 - h / 2, w, h };
-      }
-      const arriba = esc.top + esc.height * .08, abajo = Math.min(...rs.map(r => r.top)) - 28;
-      let h = Math.min(esc.height * .36, abajo - arriba), w = h * .82;
-      if (w > W - 48) { w = W - 48; h = w / .82; }
-      return { x: W / 2 - w / 2, y: arriba + (abajo - arriba - h) / 2, w, h };
-    };
-    const punto = (x, y, r, c, a) => { ctx.globalAlpha = a; ctx.fillStyle = `rgb(${c})`; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill(); };
-    const pintar = t => {
-      ctx.clearRect(0, 0, W, H);
-      const rect = ap.getBoundingClientRect();
-      const vis = recorta((rect.bottom - H * .35) / (H * .5));
-      const lejos = .42 + .58 * vis;
-      const desliza = quieto() ? 0 : scrollY * .05;
-      const e2 = suave(p2), tibio = mezcla(BLANCO, ORO, .6);
-      for (let i = 0; i < cuantas; i++) {
-        const s = estrellas[i];
-        const brillo = quieto() ? 1 : .7 + .3 * Math.sin(t * .001 * s.v + s.f);
-        const y = ((s.y * H - desliza) % H + H) % H;
-        const c = mezcla(tibio, BLANCO, e2), a = s.a * brillo * lejos * (1 - .4 * e2);
-        punto(s.x * W, y, s.r, c, a);
-        if (s.halo) punto(s.x * W, y, s.r * 2.8, c, a * .12);
-      }
-      if (vis <= 0) return;
-      const b = caja();
-      if (b.h < 60) return;
-      const m = suave(recorta(p3 / .6)), l = suave(recorta((p3 - .45) / .55));
-      const pos = torre.map(s => [s.x * W + (b.x + s.tx * b.w - s.x * W) * m, s.y * H + (b.y + s.ty * b.h - s.y * H) * m]);
-      if (l > 0) {
-        ctx.globalAlpha = .8 * vis; ctx.strokeStyle = `rgb(${AZUL})`; ctx.lineWidth = 1.6; ctx.lineJoin = 'round'; ctx.beginPath();
-        const n = silueta.length - 1, hasta = l * n;
-        ctx.moveTo(pos[0][0], pos[0][1]);
-        for (let k = 0; k < n; k++) {
-          if (k + 1 <= hasta) ctx.lineTo(pos[k + 1][0], pos[k + 1][1]);
-          else { const f = hasta - k; if (f > 0) ctx.lineTo(pos[k][0] + (pos[k + 1][0] - pos[k][0]) * f, pos[k][1] + (pos[k + 1][1] - pos[k][1]) * f); break; }
-        }
-        if (l >= 1) ctx.closePath();
-        ctx.stroke();
-        if (l > .85) {
-          const f = recorta((l - .85) / .15);
-          ctx.setLineDash([3, 5]); ctx.globalAlpha = .55 * vis * f; ctx.beginPath();
-          ctx.moveTo(pos[8][0], pos[8][1]); ctx.lineTo(pos[8][0] + (pos[17][0] - pos[8][0]) * f, pos[8][1] + (pos[17][1] - pos[8][1]) * f); ctx.stroke(); ctx.setLineDash([]);
-        }
-      }
-      torre.forEach((s, i) => {
-        const es = i === torre.length - 1;
-        const brillo = quieto() ? 1 : .82 + .18 * Math.sin(t * .0012 + s.f);
-        const c = mezcla(tibio, AZUL, e2);
-        const r = s.r + (es ? 3 : 1.5) * e2;
-        punto(pos[i][0], pos[i][1], r, c, (s.a + (1 - s.a) * e2) * brillo * vis);
-        if (e2 > 0) {
-          punto(pos[i][0], pos[i][1], r * 2.6, c, .14 * e2 * vis);
-          ctx.globalAlpha = .3 * e2 * vis; ctx.strokeStyle = `rgb(${c})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(pos[i][0], pos[i][1], r + 5 + (es ? 6 * l : 0), 0, 6.2832); ctx.stroke();
-        }
-      });
-      ctx.globalAlpha = 1;
-    };
-    const cuadro = t => {
-      if (!vivo) return;
-      const dt = Math.min(.1, (t - (ultimo || t)) / 1000); ultimo = t;
-      const e = +(ap.dataset.estado || 1);
-      const hacia = (v, meta, paso) => meta > v ? Math.min(meta, v + paso) : Math.max(meta, v - paso);
-      if (quieto()) { p2 = e >= 2 ? 1 : 0; p3 = e >= 3 ? 1 : 0; }
-      else { p2 = hacia(p2, e >= 2 ? 1 : 0, dt / .7); p3 = hacia(p3, e >= 3 ? 1 : 0, dt / 1.6); }
-      pintar(t);
-      if (!quieto()) requestAnimationFrame(cuadro);
-    };
-    medir(); addEventListener('resize', () => { medir(); if (quieto()) cuadro(performance.now()); });
-    addEventListener('scroll', () => { if (quieto()) requestAnimationFrame(cuadro); }, { passive: true });
-    document.addEventListener('visibilitychange', () => { vivo = !document.hidden; if (vivo) { ultimo = 0; requestAnimationFrame(cuadro); } });
-    requestAnimationFrame(cuadro);
-  }
-
-  tareas.forEach(t => t());
 })();
 </script>
-</Noche>
+</Lectura>

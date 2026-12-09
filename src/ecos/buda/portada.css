@@ -132,3 +132,8 @@ body{margin:0;background:#fff;color:var(--e-tinta);font:400 19px/1.7 var(--e-tex
   .e-tarjeta{grid-template-columns:1fr}
   .e-foto img{max-width:150px}
 }
+
+/* Hilo de lectura superior: lo llena un guion según lo que se ha bajado, en cualquier navegador */
+.e-progreso{position:fixed;inset:0 0 auto 0;height:3px;z-index:100;pointer-events:none}
+.e-progreso span{display:block;height:100%;background:linear-gradient(90deg,var(--e-indigo) 0%,var(--e-laca) 52%,var(--e-oro) 100%);clip-path:inset(0 calc((1 - var(--avance,0)) * 100%) 0 0)}
+@media print{.e-progreso{display:none}}

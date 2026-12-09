@@ -1,3 +1,4 @@
+<div class="e-progreso" aria-hidden="true"><span></span></div>
 <a class="e-salto" href="#contenido">Saltar al contenido</a>
 <header class="e-bandera">
   <p class="e-rotulo">Revista de divulgación filosófica</p>
@@ -122,3 +123,15 @@
   })();
   </script>
 </footer>
+<script>
+// Hilo de lectura: se llena a medida que se baja, en cualquier navegador y aunque el lector pida menos movimiento.
+(() => {
+  const barra = document.querySelector('.e-progreso');
+  if (!barra) return;
+  const raiz = document.documentElement;
+  let pendiente = false;
+  const medir = () => { pendiente = false; const max = raiz.scrollHeight - innerHeight; barra.style.setProperty('--avance', max > 0 ? Math.min(1, Math.max(0, scrollY / max)).toFixed(4) : 0); };
+  const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(medir); } };
+  addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir); addEventListener('load', pedir); medir();
+})();
+</script>

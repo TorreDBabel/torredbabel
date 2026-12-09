@@ -43,26 +43,21 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Hilo de lectura superior (solo navegadores con scroll-driven animations) */
-@supports (animation-timeline: scroll()) {
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0 0 auto 0;
-    height: 2px;
-    z-index: 100;
-    background: linear-gradient(90deg, var(--indigo) 0%, var(--laca) 52%, var(--oro) 100%);
-    transform-origin: 0 50%;
-    scale: 0 1;
-    pointer-events: none;
-    animation: progreso-lectura linear both;
-    animation-timeline: scroll(root);
-  }
-  @keyframes progreso-lectura {
-    from { scale: 0 1; }
-    to { scale: 1 1; }
-  }
+/* Hilo de lectura superior: lo llena un guion según lo que se ha bajado, en cualquier navegador */
+.e-progreso {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 100;
+  pointer-events: none;
 }
+.e-progreso span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--indigo) 0%, var(--laca) 52%, var(--oro) 100%);
+  clip-path: inset(0 calc((1 - var(--avance, 0)) * 100%) 0 0);
+}
+@media print { .e-progreso { display: none; } }
 
 ::selection {
   background: rgba(195, 154, 69, .22);

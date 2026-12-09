@@ -13,13 +13,19 @@ dirección.
   Portada» (https://claude.ai/artifact/3F9pXH7RNbqATt3BKGysgi): el estilo y el cuerpo están en
   `src/portada/` y se copian con `python3 herramientas/copiar-portada.py ARTEFACTO.html`. Las letras las
   sirve el sitio (`src/layouts/Portada.astro`).
-- **La lectura a fondo** (`/datosyprocesos/`, registro Noche clara) es la portada anterior, sin cambios: la
-  pregunta de madurez, la torre, el camino y la norma. Es copia exacta del artefacto «Torre D. Babel · Noche
-  clara» (https://claude.ai/artifact/HFjH4CdTu5KDdfQRmXSPDA), con la misma hoja de estilos
-  (`src/styles/noche.css`) y el mismo guion; se copia con `python3 herramientas/copiar-noche.py
+- **La lectura a fondo** (`/datosyprocesos/`) es la portada anterior: la pregunta de madurez, la torre, el
+  camino y la norma. Desde el 9 de diciembre de 2026 va en el mismo fondo claro de la portada y todo está
+  quieto y completo al cargar: el dibujo de la apertura, la torre con sus cuatro tarjetas y la constelación ya
+  no esperan a que el lector baje. Es copia exacta del artefacto «Torre D. Babel · Datos y procesos»
+  (https://claude.ai/artifact/HFjH4CdTu5KDdfQRmXSPDA), con su hoja de estilos (`src/styles/datosyprocesos.css`,
+  plantilla `src/layouts/Lectura.astro`) y su guion; se copia con `python3 herramientas/copiar-datos.py
   ARTEFACTO.html`. Las diferencias son solo de lugar: el logo lleva a la portada, los enlaces a Artículos y
   Demos son internos, los logos salen de `public/marcas/` y el formulario de contacto vive en
   `src/components/Formulario.astro`.
+
+**Barras de lectura.** La portada, `/datosyprocesos/` y las dos páginas de Ecos tienen arriba una barra que se
+llena a medida que se baja. La llena un guion corto, no una animación de CSS ligada al desplazamiento, porque
+esa técnica no funciona en todos los navegadores y se apaga cuando el lector pide menos movimiento.
 
 **Para que sigan así:** cambie primero el artefacto, cópielo aquí y compare. `ARTEFACTO.html` es el HTML del
 artefacto sin el esqueleto que agrega la publicación (empieza en `<title>`). Para comparar:
@@ -44,8 +50,8 @@ que ya se usó para otro artefacto lo reemplaza.
 | Ruta | Qué es |
 | --- | --- |
 | `src/pages/index.astro`, `src/portada/` y `src/layouts/Portada.astro` | La portada (registro Portada clara) |
-| `src/pages/datosyprocesos.astro` | La lectura a fondo (registro Noche clara) |
-| `src/styles/noche.css` | El estilo de la lectura a fondo y de las páginas de contacto, idéntico al del artefacto |
+| `src/pages/datosyprocesos.astro`, `src/styles/datosyprocesos.css` y `src/layouts/Lectura.astro` | La lectura a fondo, en el fondo claro de la portada |
+| `src/styles/noche.css` | El registro Noche clara de las páginas de contacto (ya no se regenera desde el artefacto) |
 | `herramientas/` | Copiar los artefactos al sitio y compararlos (ver arriba) |
 | `src/components/Formulario.astro` | El formulario de contacto (ver «El formulario de contacto») |
 | `src/pages/contacto/` | La página de contacto y la de agradecimiento, en Noche clara |
@@ -56,7 +62,7 @@ que ya se usó para otro artefacto lo reemplaza.
 | `src/pages/demos/index.astro` | La página de demos |
 | `src/clases/` y `src/layouts/Clase.astro` | Los laboratorios de clase, uno por sesión (ver «Laboratorios de clase») |
 | `src/ecos/` y `src/layouts/Ecos.astro` | Ecos, la revista de divulgación filosófica, un número por carpeta (ver «Ecos») |
-| `src/layouts/Noche.astro` | Plantilla del registro Noche clara: letras y estilo de la lectura a fondo |
+| `src/layouts/Noche.astro` | Plantilla del registro Noche clara: letras y estilo de las páginas de contacto |
 | `src/layouts/NocheMarco.astro` | Cabecera, pie y apertura corta de las páginas de contacto |
 | `src/layouts/Base.astro` | Plantilla de las páginas interiores: cabecera, pie y datos para buscadores |
 | `src/layouts/Articulo.astro` | La plantilla de cada artículo |
@@ -332,7 +338,9 @@ un maestro frente a otra tradición. El número 1, «La segunda flecha» (el Bud
   la letra del logo TORRE·D·BABEL.
 - **Archivos.** El estilo y el cuerpo de cada página están en `src/ecos/<número>/` y son copia del artefacto
   «Ecos · Revista de divulgación filosófica» (https://claude.ai/artifact/GGxNXi6hLQt8A8bRxdcyMP): se corrigen allá y se vuelven
-  a copiar. Las fotografías y la imagen para compartir están en `public/ecos-<número>/`.
+  a copiar. Las fotografías y la imagen para compartir están en `public/ecos-<número>/`. En el artefacto las
+  imágenes van incrustadas y en el sitio son archivos, así que un cambio de estilo o de guion se aplica igual
+  en los dos lugares (así se hizo el hilo de lectura del 9 de diciembre de 2026).
 - **Suscripción.** Usa FormSubmit, como el formulario de contacto: cada suscripción llega a
   contacto@torredbabel.com con el asunto «Nueva suscripción a Ecos». Pide solo el correo (el nombre es
   opcional) y la autorización de la Ley 1581 de 2012. Si FormSubmit pide activar el formulario para esta
