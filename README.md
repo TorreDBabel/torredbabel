@@ -234,43 +234,43 @@ import DemoExterno from '../../components/DemoExterno.astro';
 ## El formulario de contacto
 
 La lectura a fondo (`/datosyprocesos/`, sección «Conversemos») y `torredbabel.com/contacto/` tienen el
-mismo formulario; la portada lleva a `/contacto/`. El
-mensaje sale de la página y llega a contacto@torredbabel.com por medio de
-[FormSubmit](https://formsubmit.co), un servicio gratuito que no pide cuenta ni servidor propio.
-La cabecera y el pie de las páginas interiores llevan a `/contacto/`.
+mismo formulario (`src/components/Formulario.astro`); la portada, la cabecera y el pie de las páginas
+interiores llevan a `/contacto/`.
 
-**Activación, una sola vez.** FormSubmit no entrega nada hasta que el dueño del correo lo
-confirma:
+**Adónde va cada mensaje.** Desde el 9 de diciembre de 2026 lo recibe la aplicación web de Google Apps
+Script de Torre D. Babel, la misma de la suscripción a Ecos (proyecto «Ecos · Suscripción» en la cuenta
+babeltran@torredbabel.com; su código está en `herramientas/formularios.gs`). La aplicación:
 
-1. Con el sitio ya publicado, abra `torredbabel.com/contacto/` y envíese un mensaje de prueba.
-   Puede que la página diga que no se pudo enviar: antes de activar, es normal.
-2. En contacto@torredbabel.com llegará un correo de FormSubmit con el botón **Activate Form**.
-   Púlselo. Si no lo ve, busque en el correo no deseado.
-3. Envíe otro mensaje de prueba, ahora desde `/datosyprocesos/`. Debe llegarle como una tabla con nombre,
-   correo, organización, mensaje y la autorización. Si FormSubmit pide activar de nuevo para esa
-   página, repita el paso 2.
+- guarda el mensaje en la hoja «Torre D. Babel · Mensajes de contacto» de Google Drive (fecha, nombre,
+  correo, organización, mensaje, autorización, página y estado «Por responder»);
+- avisa a contacto@torredbabel.com con el asunto «Nuevo mensaje desde torredbabel.com: …». Para
+  contestar basta con **Responder**: la respuesta va al correo de quien escribió.
+
+Antes lo hacía FormSubmit, que el 9 de diciembre de 2026 respondía «Server Error» y dejó de entregar.
 
 **Cómo funciona.**
 
-- Con guion (casi todos los visitantes), el mensaje se envía sin salir de la página y aparece
-  un agradecimiento con el correo al que se responderá. Si el envío falla, el texto queda en el
-  formulario y la página ofrece el correo para escribir desde el programa de cada quien.
-- Sin guion, el formulario va a FormSubmit, que pide confirmar que no es un robot y vuelve a
-  `/contacto/gracias/`.
-- Para responder, basta con **Responder** en el correo: la respuesta va a quien escribió.
-- Contra el correo basura hay un campo trampa invisible (`_honey`): si un robot lo llena, el
-  mensaje no se envía.
+- Con guion (casi todos los visitantes), el mensaje se envía sin salir de la página, como texto plano
+  para que el navegador no pida permiso previo a Google, y aparece un agradecimiento con el correo al que
+  se responderá. Si el envío falla, el texto queda en el formulario y la página ofrece el correo para
+  escribir desde el programa de cada quien.
+- Sin guion, el formulario va a la aplicación web, que lleva de vuelta a `/contacto/gracias/`.
+- Contra el correo basura hay un campo trampa invisible (`_honey`): si un robot lo llena, el mensaje no
+  se guarda.
 
-**Datos personales (Ley 1581 de 2012).** El formulario pide solo lo necesario para responder y
-una autorización expresa, obligatoria, que dice para qué se usan los datos, que viajan por
-FormSubmit y que este guarda una copia, y cómo pedir que se corrijan o se borren.
+**Si se cambia la aplicación,** pegue el código nuevo en el editor de Apps Script, guárdelo y publíquelo en
+**Implementar → Administrar las implementaciones → Editar → Nueva versión**. Así la dirección del formulario
+no cambia. Una implementación nueva tendría otra dirección y habría que cambiarla en el formulario y en Ecos.
 
-**Si cambia el correo,** cámbielo en `src/sitio.ts`; en `src/components/Formulario.astro` (las dos
-direcciones de FormSubmit, la nota de la autorización y el enlace `mailto:` con su texto); en el pie
-de la portada y de la lectura a fondo (`src/portada/portada.html` y `src/pages/datosyprocesos.astro`) y en
-sus artefactos. Después vuelva a activar el formulario.
-Después de la activación, FormSubmit ofrece una dirección cifrada para usar en lugar del correo
-dentro del formulario; es opcional, porque el correo ya es público en la página.
+**Datos personales (Ley 1581 de 2012).** El formulario pide solo lo necesario para responder y una
+autorización expresa, obligatoria, que dice para qué se usan los datos, dónde se guardan (una hoja de
+Torre D. Babel en Google Workspace, servicio de Google que opera fuera de Colombia) y cómo pedir que se
+corrijan o se borren.
+
+**Si cambia el correo,** cámbielo en `src/sitio.ts`; en `herramientas/formularios.gs` (`AVISO`, y publique
+una versión nueva); en `src/components/Formulario.astro` (la nota de la autorización y el enlace `mailto:`
+con su texto); en el pie de la portada y de la lectura a fondo (`src/portada/portada.html` y
+`src/pages/datosyprocesos.astro`) y en sus artefactos.
 
 ## Laboratorios de clase
 
@@ -348,7 +348,7 @@ un maestro frente a otra tradición. El número 1, «La segunda flecha» (el Bud
   contacto@torredbabel.com con el asunto «Nueva suscripción a Ecos». Pide solo el correo (el nombre es
   opcional) y la autorización de la Ley 1581 de 2012. El guion envía el formulario como texto plano, para
   que el navegador no pida permiso previo a Google; sin guion, el formulario va a la aplicación web y vuelve
-  a `/ecos-buda/gracias/`. El código de la aplicación está en `herramientas/ecos-suscripcion.gs`: si se
+  a `/ecos-buda/gracias/`. El código de la aplicación está en `herramientas/formularios.gs` (la misma del formulario de contacto): si se
   cambia, se pega en el editor de Apps Script y se publica una versión nueva de la misma implementación,
   para que la dirección no cambie. Para dar de baja a alguien, se cambia su «Estado» a «Baja» en la hoja.
 - **Mayúsculas.** GitHub Pages distingue mayúsculas en las direcciones. Si alguien escribe `/ecos-Buda`, la

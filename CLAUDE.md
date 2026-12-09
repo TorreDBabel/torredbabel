@@ -21,7 +21,8 @@
   - Nada se completa al desplazarse: las figuras están enteras al cargar. Las barras de lectura (portada,
     `/datosyprocesos` y Ecos) las llena un guion, no CSS ligado al desplazamiento.
   - `src/styles/noche.css` (Noche clara) queda solo para `/contacto/`.
-- Contacto: el formulario envía por FormSubmit a contacto@torredbabel.com; `/datosyprocesos` y
+- Contacto: el formulario envía a la aplicación web de Google Apps Script (`herramientas/formularios.gs`),
+  que guarda el mensaje en una hoja de Google Drive y avisa a contacto@torredbabel.com; `/datosyprocesos` y
   `/contacto/` lo comparten, y la portada y las páginas interiores enlazan a `/contacto/`. No vuelva a poner `mailto:` como única
   vía de contacto. Pide solo lo necesario y lleva la autorización de la Ley 1581 de 2012.
 - No se publican el NIT ni el teléfono en ninguna página.

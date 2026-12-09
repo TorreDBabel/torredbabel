@@ -1,8 +1,9 @@
 ---
 // Formulario de contacto. Es el mismo bloque del artefacto aprobado (sección «Conversemos» de la portada);
-// en el sitio se añade action= para que funcione también sin guion. Lo usan la portada y /contacto/.
-// El envío lo hace FormSubmit (https://formsubmit.co): la primera vez manda un correo de activación a
-// contacto@torredbabel.com y no entrega nada hasta que se pulsa «Activate Form» en ese correo.
+// en el sitio se añade action= para que funcione también sin guion. Lo usan /datosyprocesos y /contacto/.
+// El envío lo recibe la aplicación web de Google Apps Script de Torre D. Babel (herramientas/formularios.gs):
+// guarda cada mensaje en la hoja «Torre D. Babel · Mensajes de contacto» y avisa a contacto@torredbabel.com,
+// con respuesta directa al correo de quien escribe. Hasta el 9 de diciembre de 2026 lo hacía FormSubmit.
 interface Props {
   /** Nivel de los títulos del bloque: 3 en la portada (bajo «Conversemos»), 2 en /contacto/. */
   nivel?: 2 | 3;
@@ -15,10 +16,9 @@ const Titulo = `h${nivel}` as 'h2' | 'h3';
     <Titulo class="figura-titulo" id="f-escribir">Escríbanos desde aquí</Titulo>
     <p class="figura-clave">El mensaje llega a nuestro correo y le respondemos al suyo. Solo pedimos lo necesario para contestarle.</p>
   </div>
-  <form class="formulario" id="formulario" action="https://formsubmit.co/contacto@torredbabel.com" method="post" accept-charset="UTF-8" aria-labelledby="f-escribir" data-ajax="https://formsubmit.co/ajax/contacto@torredbabel.com">
-    <input type="hidden" name="_subject" value="Nuevo mensaje desde torredbabel.com">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_next" value="https://torredbabel.com/contacto/gracias/">
+  <form class="formulario" id="formulario" action="https://script.google.com/macros/s/AKfycbzu9CeBN_YYE7RG2w-yE7sIbzw8PtFaSd2xl9BVQsIGUJC_23mFE-KgXKT06cp9FYkI/exec" method="post" accept-charset="UTF-8" aria-labelledby="f-escribir" data-ajax="https://script.google.com/macros/s/AKfycbzu9CeBN_YYE7RG2w-yE7sIbzw8PtFaSd2xl9BVQsIGUJC_23mFE-KgXKT06cp9FYkI/exec">
+    <input type="hidden" name="_formulario" value="html">
+    <input type="hidden" name="_tipo" value="contacto">
     <div class="campo">
       <label for="f-nombre">Su nombre</label>
       <input id="f-nombre" name="nombre" type="text" autocomplete="name" maxlength="120" required aria-describedby="e-nombre">
@@ -42,7 +42,7 @@ const Titulo = `h${nivel}` as 'h2' | 'h3';
     <div class="campo-ancho autorizacion">
       <input id="f-autorizacion" name="autorizacion" type="checkbox" value="Sí. Autorizo a Torre D. Babel S.A.S. a usar estos datos solo para responder mi mensaje, conforme a la Ley 1581 de 2012." required aria-describedby="a-autorizacion e-autorizacion">
       <label for="f-autorizacion">Autorizo a Torre D. Babel S.A.S. a usar estos datos solo para responder mi mensaje, conforme a la Ley 1581 de 2012.</label>
-      <span class="campo-ayuda" id="a-autorizacion">El mensaje viaja por FormSubmit, un servicio externo que opera fuera de Colombia, lo entrega a nuestro correo y guarda una copia. Para conocer, corregir o borrar sus datos, o para revocar esta autorización, escríbanos a contacto@torredbabel.com. También puede acudir a la Superintendencia de Industria y Comercio.</span>
+      <span class="campo-ayuda" id="a-autorizacion">El mensaje se guarda en una hoja de cálculo de Torre D. Babel en Google Workspace, un servicio de Google que opera fuera de Colombia, y nos llega por correo. No lo compartimos con nadie. Para conocer, corregir o borrar sus datos, o para revocar esta autorización, escríbanos a contacto@torredbabel.com. También puede acudir a la Superintendencia de Industria y Comercio.</span>
       <span class="campo-error" id="e-autorizacion" data-error="autorizacion"></span>
     </div>
     <div class="trampa" aria-hidden="true"><label for="f-trampa">Deje este campo vacío</label><input id="f-trampa" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
@@ -60,8 +60,8 @@ const Titulo = `h${nivel}` as 'h2' | 'h3';
 </div>
 <script is:inline>
 // Formulario de contacto (en el sitio vive, igual, en src/components/Formulario.astro).
-// Con guion, el mensaje sale por FormSubmit sin dejar la página. Sin guion, el formulario se envía a FormSubmit
-// (que pide confirmar que no es un robot) y vuelve a /contacto/gracias/.
+// Con guion, el mensaje sale sin dejar la página, como texto plano para que el navegador no pida permiso previo
+// a Google. Sin guion, el formulario va a la aplicación web y vuelve a /contacto/gracias/.
 (() => {
   const correo = document.getElementById('correo'), copiar = document.getElementById('copiar'), aviso = document.getElementById('aviso');
   // El aviso se vacía y se vuelve a escribir para que el lector de pantalla lo diga cada vez.
@@ -111,16 +111,15 @@ const Titulo = `h${nivel}` as 'h2' | 'h3';
     // El botón no se desactiva: así el foco no se pierde. El cerrojo evita el doble envío.
     f.dataset.enviando = 'sí'; boton.setAttribute('aria-disabled', 'true'); boton.textContent = 'Enviando…'; estado.textContent = 'Enviando su mensaje…';
     const cuerpo = {
-      nombre: dato('nombre'), email: dato('email'), organizacion: dato('organizacion') || '—', mensaje: dato('mensaje'),
+      _tipo: 'contacto', nombre: dato('nombre'), email: dato('email'), organizacion: dato('organizacion'), mensaje: dato('mensaje'),
       autorizacion: dato('autorizacion'), pagina: location.origin + location.pathname,
-      _subject: dato('_subject'), _template: 'table', _captcha: 'false', _replyto: dato('email'),
     };
     let bien = false;
     const corte = window.AbortController ? new AbortController() : null, reloj = corte && setTimeout(() => corte.abort(), 20000);
     try {
-      const r = await fetch(f.dataset.ajax, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(cuerpo), signal: corte ? corte.signal : undefined });
+      const r = await fetch(f.dataset.ajax, { method: 'POST', body: JSON.stringify(cuerpo), signal: corte ? corte.signal : undefined });
       const j = await r.json().catch(() => ({}));
-      bien = r.ok && String(j.success) === 'true';
+      bien = r.ok && j.ok === true;
     } catch (err) { bien = false; }
     clearTimeout(reloj);
     delete f.dataset.enviando; boton.removeAttribute('aria-disabled'); boton.textContent = 'Enviar mensaje';
