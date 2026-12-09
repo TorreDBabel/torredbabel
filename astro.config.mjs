@@ -5,14 +5,14 @@ export default defineConfig({
   site: 'https://torredbabel.com',
   base: '/',
   // El mapa del sitio para los buscadores (sitemap-index.xml, el que anuncian robots.txt y el README).
-  // Solo anuncia lo que ya se alcanza desde el menú: portada, artículos, demos y contacto, y Ecos, la revista
+  // Solo anuncia lo que ya se alcanza desde el menú: portada, datos y procesos, artículos, demos y contacto, y Ecos, la revista
   // de divulgación filosófica. Las páginas que se comparten por enlace (laboratorios de clase, visores) no se anuncian.
   integrations: [
     sitemap({
       filter: (pagina) => {
         const ruta = new URL(pagina).pathname;
         if (ruta.startsWith('/contacto/gracias') || /^\/ecos-[^/]+\/gracias/.test(ruta)) return false;
-        return ruta === '/' || ruta.startsWith('/ecos-') || ['/articulos/', '/demos/', '/contacto/'].some((r) => ruta.startsWith(r));
+        return ruta === '/' || ruta.startsWith('/ecos-') || ['/datosyprocesos/', '/articulos/', '/demos/', '/contacto/'].some((r) => ruta.startsWith(r));
       },
     }),
   ],

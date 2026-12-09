@@ -2,33 +2,51 @@
 
 Sitio de Torre D. Babel, hecho con [Astro](https://astro.build) y publicado en GitHub Pages.
 
-## La portada se publica idéntica al diseño aprobado
+## La portada y la lectura a fondo se publican idénticas a sus artefactos
 
-La portada (`src/pages/index.astro`) es copia exacta del artefacto «Torre D. Babel · Noche clara»
-(https://claude.ai/artifact/HFjH4CdTu5KDdfQRmXSPDA), aprobado el 10 de octubre de 2026 y renovado el
-5 de noviembre de 2026 con las dos líneas (aprovechar los datos y optimizar procesos productivos), la
-pregunta de madurez de seis respuestas, el camino de ingeniería de producción y el marco de la
-NTC-ISO 9001:2026. Tiene el mismo
-marcado, la misma hoja de estilos (`src/styles/noche.css`) y el mismo guion del cielo, la torre y la
-constelación. Las diferencias son solo de lugar: los enlaces a Artículos y Demos son internos, los
-logos salen de `public/marcas/` y el formulario de contacto vive en `src/components/Formulario.astro`
-(el mismo bloque, con la dirección de envío para quien navega sin guion).
+Desde diciembre de 2026 el sitio funciona como Ecos: una portada corta y la lectura completa en su propia
+dirección.
 
-Se comprobó comparando las dos versiones píxel por píxel, pantalla por pantalla, a 1440, 768 y
-390 px de ancho, con el cielo quieto: la diferencia fue de 0 %. Las letras (Bitter, Outfit y
-Chivo Mono) viajan dentro del sitio, así que no dependen de Google ni cambian con el tiempo.
+- **La portada** (`/`, registro «Portada clara»: papel cálido, tinta de noche, Imbue para los nombres y
+  Bitter para leer) dice en una pantalla qué ofrece Torre D. Babel y, en una lectura de un minuto, cómo lo
+  hace; termina invitando a la lectura a fondo y a escribir. Es copia exacta del artefacto «Torre D. Babel ·
+  Portada» (https://claude.ai/artifact/3F9pXH7RNbqATt3BKGysgi): el estilo y el cuerpo están en
+  `src/portada/` y se copian con `python3 herramientas/copiar-portada.py ARTEFACTO.html`. Las letras las
+  sirve el sitio (`src/layouts/Portada.astro`).
+- **La lectura a fondo** (`/datosyprocesos/`, registro Noche clara) es la portada anterior, sin cambios: la
+  pregunta de madurez, la torre, el camino y la norma. Es copia exacta del artefacto «Torre D. Babel · Noche
+  clara» (https://claude.ai/artifact/HFjH4CdTu5KDdfQRmXSPDA), con la misma hoja de estilos
+  (`src/styles/noche.css`) y el mismo guion; se copia con `python3 herramientas/copiar-noche.py
+  ARTEFACTO.html`. Las diferencias son solo de lugar: el logo lleva a la portada, los enlaces a Artículos y
+  Demos son internos, los logos salen de `public/marcas/` y el formulario de contacto vive en
+  `src/components/Formulario.astro`.
 
-Para que siga así: cambie primero el artefacto, cópielo aquí y compare de nuevo. No edite
-`noche.css` ni el marcado de la portada sin revisar el resultado con `npm run dev` en escritorio y
-en celular. La portada anterior (registro Pliego, «De ruido a criterio») queda en el historial del
-repositorio.
+**Para que sigan así:** cambie primero el artefacto, cópielo aquí y compare. `ARTEFACTO.html` es el HTML del
+artefacto sin el esqueleto que agrega la publicación (empieza en `<title>`). Para comparar:
+
+```bash
+python3 herramientas/preparar.py ARTEFACTO.html /tmp/artefacto   # copia local con las letras del sitio
+npm run build
+python3 -m http.server 4331 --directory /tmp/artefacto &
+python3 -m http.server 4332 --directory dist &
+node herramientas/mirar.cjs http://localhost:4331/ 390 /tmp/a390
+node herramientas/mirar.cjs http://localhost:4332/ 390 /tmp/s390   # o /datosyprocesos/
+python3 herramientas/diferencia.py /tmp/a390 /tmp/s390             # debe dar 0 %
+```
+
+Repítalo a 1440, 768 y 390 px. Las capturas se toman con movimiento reducido: así el cielo y la animación
+de la portada quedan quietos y la comparación es exacta. El 9 de diciembre de 2026 las dos páginas dieron
+0 % en los tres anchos. Cada artefacto se publica desde su propia ruta de archivo: publicar desde una ruta
+que ya se usó para otro artefacto lo reemplaza.
 
 ## Qué hay en el proyecto
 
 | Ruta | Qué es |
 | --- | --- |
-| `src/pages/index.astro` | La portada (registro Noche clara) |
-| `src/styles/noche.css` | El estilo de la portada, idéntico al del artefacto aprobado |
+| `src/pages/index.astro`, `src/portada/` y `src/layouts/Portada.astro` | La portada (registro Portada clara) |
+| `src/pages/datosyprocesos.astro` | La lectura a fondo (registro Noche clara) |
+| `src/styles/noche.css` | El estilo de la lectura a fondo y de las páginas de contacto, idéntico al del artefacto |
+| `herramientas/` | Copiar los artefactos al sitio y compararlos (ver arriba) |
 | `src/components/Formulario.astro` | El formulario de contacto (ver «El formulario de contacto») |
 | `src/pages/contacto/` | La página de contacto y la de agradecimiento, en Noche clara |
 | `src/styles/contacto.css` | Lo propio de las páginas de contacto: el cielo quieto y la torre de estrellas |
@@ -38,7 +56,7 @@ repositorio.
 | `src/pages/demos/index.astro` | La página de demos |
 | `src/clases/` y `src/layouts/Clase.astro` | Los laboratorios de clase, uno por sesión (ver «Laboratorios de clase») |
 | `src/ecos/` y `src/layouts/Ecos.astro` | Ecos, la revista de divulgación filosófica, un número por carpeta (ver «Ecos») |
-| `src/layouts/Noche.astro` | Plantilla del registro Noche clara: letras y estilo de la portada |
+| `src/layouts/Noche.astro` | Plantilla del registro Noche clara: letras y estilo de la lectura a fondo |
 | `src/layouts/NocheMarco.astro` | Cabecera, pie y apertura corta de las páginas de contacto |
 | `src/layouts/Base.astro` | Plantilla de las páginas interiores: cabecera, pie y datos para buscadores |
 | `src/layouts/Articulo.astro` | La plantilla de cada artículo |
@@ -135,7 +153,7 @@ indique. Así nadie más puede usar su dominio en GitHub.
    propiedad de tipo **Dominio**: `torredbabel.com`.
 2. Google le dará un registro **TXT**. Agréguelo en el DNS de Squarespace, igual que en el paso 5.
 3. Ya verificado, vaya a **Sitemaps** y envíe `https://torredbabel.com/sitemap-index.xml`.
-   El mapa solo anuncia lo que se alcanza desde el menú (portada, artículos, demos y contacto);
+   El mapa solo anuncia lo que se alcanza desde el menú (portada, datos y procesos, artículos, demos y contacto, y Ecos);
    los laboratorios de clase y las páginas que se comparten por enlace no se anuncian
    (se decide en `astro.config.mjs`).
 
@@ -209,7 +227,8 @@ import DemoExterno from '../../components/DemoExterno.astro';
 
 ## El formulario de contacto
 
-La portada (sección «Conversemos») y `torredbabel.com/contacto/` tienen el mismo formulario. El
+La lectura a fondo (`/datosyprocesos/`, sección «Conversemos») y `torredbabel.com/contacto/` tienen el
+mismo formulario; la portada lleva a `/contacto/`. El
 mensaje sale de la página y llega a contacto@torredbabel.com por medio de
 [FormSubmit](https://formsubmit.co), un servicio gratuito que no pide cuenta ni servidor propio.
 La cabecera y el pie de las páginas interiores llevan a `/contacto/`.
@@ -221,7 +240,7 @@ confirma:
    Puede que la página diga que no se pudo enviar: antes de activar, es normal.
 2. En contacto@torredbabel.com llegará un correo de FormSubmit con el botón **Activate Form**.
    Púlselo. Si no lo ve, busque en el correo no deseado.
-3. Envíe otro mensaje de prueba, ahora desde la portada. Debe llegarle como una tabla con nombre,
+3. Envíe otro mensaje de prueba, ahora desde `/datosyprocesos/`. Debe llegarle como una tabla con nombre,
    correo, organización, mensaje y la autorización. Si FormSubmit pide activar de nuevo para esa
    página, repita el paso 2.
 
@@ -242,7 +261,8 @@ FormSubmit y que este guarda una copia, y cómo pedir que se corrijan o se borre
 
 **Si cambia el correo,** cámbielo en `src/sitio.ts`; en `src/components/Formulario.astro` (las dos
 direcciones de FormSubmit, la nota de la autorización y el enlace `mailto:` con su texto); en el pie
-de la portada (`src/pages/index.astro`) y en el artefacto. Después vuelva a activar el formulario.
+de la portada y de la lectura a fondo (`src/portada/portada.html` y `src/pages/datosyprocesos.astro`) y en
+sus artefactos. Después vuelva a activar el formulario.
 Después de la activación, FormSubmit ofrece una dirección cifrada para usar en lugar del correo
 dentro del formulario; es opcional, porque el correo ya es público en la página.
 

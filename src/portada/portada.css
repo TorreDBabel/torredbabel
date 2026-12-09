@@ -1,0 +1,220 @@
+/* Copia exacta del estilo del artefacto «Torre D. Babel · Portada»
+   (https://claude.ai/artifact/3F9pXH7RNbqATt3BKGysgi). Solo cambian las rutas de los logos (/marcas/).
+   Se regenera con herramientas/copiar-portada.py. */
+
+/* Torre D. Babel · Portada, en el registro «Portada clara»: papel cálido y tinta de noche; Imbue (la didona
+   condensada libre más cercana al logo) para los nombres, Bitter para leer, Outfit y Chivo Mono para rótulos.
+   Es la cubierta de /datosyprocesos (registro Noche clara): una lectura de un minuto y la invitación a leer a fondo.
+   Código de color, el mismo de la lectura a fondo: oro, lo que se va; tinta, lo que ya era suyo; azul, lo que llega. */
+:root{
+  color-scheme:light;
+  --papel:#fbfaf7;--hondo:#f3f1ec;--blanco:#fff;
+  --tinta:#12112b;--tinta-2:#3a3960;--gris:#64637e;--regla:#e4e1ea;
+  --oro:#a26f0c;--oro-luz:#e0a21c;--azul:#2b5fd9;--azul-luz:#4f8afb;
+  --noche:#12112b;--noche-tinta:#dcddf0;--noche-suave:#9b9cc0;--noche-oro:#febf32;
+  --marca:"Imbue Variable","Imbue","Bodoni 72 Condensed","Bodoni MT Condensed",Didot,serif;
+  --serif:"Bitter",Georgia,"Times New Roman",serif;
+  --sans:"Outfit","Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"Chivo Mono",Consolas,Menlo,monospace;
+  --margen:clamp(18px,5vw,56px);--curva:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--papel);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 1.1875rem/1.7 var(--serif);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+::selection{background:var(--oro-luz);color:var(--tinta)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--azul);outline-offset:3px;border-radius:2px}
+h1,h2,h3,h4{text-wrap:balance}
+p{text-wrap:pretty}
+.p-salto{position:absolute;left:1rem;top:-6rem;z-index:5;padding:.6rem 1rem;background:var(--tinta);color:var(--papel);font:500 1rem/1 var(--sans);text-decoration:none}
+.p-salto:focus{top:1rem}
+
+/* Logotipos pintados por máscara: la tinta la pone el estilo */
+.marca-torre,.marca-firma{display:block;background-color:currentColor;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;max-width:100%;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.marca-torre{-webkit-mask-image:url(/marcas/torre.png);mask-image:url(/marcas/torre.png);aspect-ratio:2048/366}
+.marca-firma{-webkit-mask-image:url(/marcas/firma.png);mask-image:url(/marcas/firma.png);aspect-ratio:1306/558}
+
+/* Cabecera */
+.p-cabeza{padding:1.4rem var(--margen) 0}
+.p-cabeza nav{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 2rem;padding-bottom:.9rem;border-bottom:1px solid var(--regla)}
+.p-inicio{display:block;width:clamp(150px,15vw,190px);color:var(--tinta)}
+.p-inicio:hover{color:var(--azul)}
+.p-menu{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin:0;padding:0;list-style:none;font:400 .75rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.p-menu li{margin:0}
+.p-menu a{display:inline-flex;align-items:center;min-height:44px;color:var(--tinta-2);text-decoration:none}
+.p-menu a:hover{color:var(--azul)}
+@media (max-width:640px){.p-cabeza nav{justify-content:center}.p-menu{justify-content:center;gap:0 1.1rem}}
+
+/* El héroe: el gráfico, el lema y lo que ofrecemos, en una pantalla */
+.p-heroe{max-width:calc(1200px + 2 * var(--margen));margin:0 auto;padding:clamp(1.75rem,4vw,3.25rem) var(--margen) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:1.5rem clamp(2rem,5vw,4.5rem);align-items:center}
+.p-heroe-texto{grid-area:1 / 1}
+.p-grafico{grid-area:1 / 2;margin:0}
+.heroe-svg{display:block;width:100%;height:auto;overflow:visible}
+.p-leyenda{margin:.6rem auto 0;max-width:30rem;text-align:center;font:400 .875rem/1.55 var(--sans);color:var(--gris);text-wrap:balance}
+.muestra{display:inline-block;width:.62em;height:.62em;margin:0 .35em .08em .15em;border-radius:50%;vertical-align:middle}
+.m-oro{background:var(--oro-luz)}.m-tinta{background:var(--tinta)}.m-azul{background:var(--azul)}
+.p-rotulo{margin:0 0 1.3rem;font:400 .75rem/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
+.p-lema{display:flex;flex-direction:column;gap:.06em;margin:0;font:520 clamp(3.7rem,8.4vw,7.4rem)/.88 var(--marca);font-variation-settings:"opsz" 90;letter-spacing:.006em;text-transform:uppercase;color:var(--tinta)}
+.p-lema .par{display:flex;align-items:baseline;gap:.16em}
+.p-lema .nexo{font:300 .25em/1 var(--sans);letter-spacing:.12em;color:var(--gris)}
+.p-lema .ruido{color:var(--oro)}
+.p-lema .ruido span{display:inline-block;transform:translateY(var(--y,0)) rotate(var(--r,0deg))}
+.p-lema .sentido{color:var(--azul)}
+.p-entradilla{margin:1.7rem 0 0;max-width:33rem;font:300 clamp(1.2rem,1.9vw,1.45rem)/1.5 var(--serif);color:var(--tinta-2)}
+.p-acciones{display:flex;flex-wrap:wrap;gap:.75rem 1rem;margin:2rem 0 0}
+.p-boton{display:inline-flex;align-items:center;gap:.6em;min-height:3rem;padding:.85rem 1.35rem;border:1.5px solid var(--tinta);border-radius:2px;background:transparent;font:500 .8125rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--tinta);text-decoration:none;transition:background-color .25s,border-color .25s,color .25s}
+.p-boton:hover{background:var(--tinta);color:var(--papel)}
+.p-boton-lleno{background:var(--tinta);color:var(--papel)}
+.p-boton-lleno:hover{background:var(--azul);border-color:var(--azul);color:#fff}
+.p-boton span{display:inline-block;transition:transform .3s var(--curva)}
+.p-boton:hover span{transform:translateX(4px)}
+@media (max-width:899px){
+  .p-heroe{grid-template-columns:1fr;text-align:center}
+  .p-grafico{grid-area:1 / 1;width:100%;max-width:440px;margin:0 auto}
+  .p-heroe-texto{grid-area:2 / 1}
+  .p-lema{align-items:center;font-size:clamp(4.1rem,17vw,6.75rem)}
+  .p-entradilla{margin-inline:auto}
+  .p-acciones{justify-content:center}
+}
+@media (max-width:480px){
+  .p-heroe{padding-top:1.25rem}
+  .p-grafico{max-width:300px}
+  .p-leyenda{font-size:.8125rem}
+  .p-rotulo{margin-bottom:1rem}
+  .heroe-svg .nombre{font-size:30px}
+}
+
+/* El dibujo: el ruido se ordena en un camino, el camino levanta la torre y en la cima se enciende la decisión */
+.heroe-svg .cuerpo{fill:var(--azul);fill-opacity:.045}
+.heroe-svg .piso-linea{stroke:var(--tinta);stroke-opacity:.16;stroke-width:1}
+.heroe-svg .camino-linea{fill:none;stroke:var(--tinta);stroke-opacity:.38;stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:0}
+.heroe-svg .silueta{fill:none;stroke:var(--tinta);stroke-opacity:.85;stroke-width:1.8;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.heroe-svg .hilo{fill:none;stroke:var(--azul);stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:0}
+.heroe-svg .dato{fill:var(--tinta)}
+.heroe-svg .se-va{fill:var(--oro-luz);opacity:.6}
+.heroe-svg .estrella{fill:var(--azul)}
+.heroe-svg .halo{fill:none;stroke:var(--azul-luz);stroke-width:1.6;opacity:.5}
+.heroe-svg :is(.estrella,.halo){transform-box:fill-box;transform-origin:center}
+.heroe-svg .nombre{font:400 21px var(--mono);letter-spacing:.1em;fill:var(--gris)}
+.heroe-svg .nombre-azul{fill:var(--azul)}
+@media (prefers-reduced-motion:no-preference){
+  .heroe-svg .dato{animation:llega 1.7s cubic-bezier(.5,0,.2,1) var(--d,0s) both}
+  .heroe-svg .se-va{animation:se-va 2.1s cubic-bezier(.5,0,.2,1) var(--d,0s) both}
+  .heroe-svg .camino-linea{animation:traza 1s var(--curva) 1.25s both}
+  .heroe-svg .cuerpo{animation:aparece 1.2s ease 2s both}
+  .heroe-svg .piso-linea{animation:aparece 1s ease 2.2s both}
+  .heroe-svg .silueta{animation:traza 1.3s var(--curva) 1.8s both}
+  .heroe-svg .hilo{animation:traza .5s ease-out 2.75s both}
+  .heroe-svg .estrella{animation:enciende .9s var(--curva) 3s both}
+  .heroe-svg .halo{animation:enciende .9s var(--curva) 3s both,respira 5s ease-in-out 4s infinite}
+  .heroe-svg .nombres{animation:aparece .8s ease 3.1s both}
+  .p-heroe-texto{animation:entra 1s var(--curva) .1s both}
+}
+@keyframes llega{from{transform:translate(var(--dx),var(--dy));fill:var(--oro-luz)}55%{fill:var(--oro-luz)}to{transform:none;fill:var(--tinta)}}
+@keyframes se-va{from{transform:translate(var(--dx),var(--dy));opacity:1}to{transform:none;opacity:.6}}
+@keyframes traza{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes aparece{from{opacity:0}}
+@keyframes enciende{from{opacity:0;transform:scale(.2) rotate(-45deg)}to{opacity:1;transform:none}}
+@keyframes respira{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:.12;transform:scale(1.45)}}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}}
+
+/* La lectura de un minuto */
+.p-lectura{max-width:780px;margin:clamp(4.5rem,10vw,7rem) auto 0;padding:0 var(--margen)}
+.p-seccion{margin:0;text-align:center;font:600 .75rem/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--azul)}
+.p-titulo{margin:.7rem auto 0;max-width:40rem;text-align:center;font:500 clamp(2.4rem,5.4vw,3.7rem)/1.02 var(--marca);font-variation-settings:"opsz" 72;color:var(--tinta)}
+.p-texto{max-width:640px;margin:clamp(2rem,4vw,2.6rem) auto 0}
+.p-texto p{margin:0 0 1.1em}
+
+/* Las dos líneas */
+.p-lineas{list-style:none;margin:clamp(2.25rem,5vw,3rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.p-linea{margin:0;padding:1.6rem 1.6rem 1.7rem;background:var(--blanco);border:1px solid var(--regla);border-radius:4px;box-shadow:0 22px 44px -36px rgba(18,17,43,.4)}
+.p-linea .mini{display:block;width:100%;max-width:190px;height:auto;margin:0 0 1.1rem}
+.p-linea-num{margin:0;font:400 .75rem/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
+.p-linea h3{margin:.3rem 0 .55rem;font:500 1.45rem/1.2 var(--sans);color:var(--tinta)}
+.p-linea p:last-child{margin:0;font:400 1.0625rem/1.6 var(--serif);color:var(--tinta-2)}
+.mini .suelo{stroke:var(--regla);stroke-width:1.5}
+.mini .trazo{fill:none;stroke:var(--tinta);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.mini .hilo-mini{fill:none;stroke:var(--azul);stroke-width:1.4}
+.mini .punta-mini{fill:var(--azul)}
+.mini .ruido-trazo{fill:none;stroke:var(--oro-luz);stroke-width:1.8;stroke-dasharray:2 6;stroke-linecap:round;stroke-linejoin:round}
+.mini .puntos-mini{fill:var(--tinta)}
+.mini .flecha-mini{fill:none;stroke:var(--azul);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dibuja{stroke-dasharray:1;stroke-dashoffset:0}
+@media (max-width:720px){.p-lineas{grid-template-columns:1fr}}
+
+/* Cómo lo hacemos */
+.p-como{margin:clamp(3rem,7vw,4.25rem) 0 0}
+.p-principios{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.75rem 2rem}
+.p-principios li{margin:0;padding-top:1.1rem;border-top:1px solid var(--tinta)}
+.p-principios svg{display:block;width:44px;height:44px;margin:0 0 .65rem}
+.p-principios h4{margin:0 0 .35rem;font:500 1.15rem/1.25 var(--sans);color:var(--tinta)}
+.p-principios p{margin:0;font:400 1rem/1.55 var(--serif);color:var(--tinta-2)}
+.p-principios :is(.i-trazo,.i-azul,.i-suave){fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.p-principios .i-trazo{stroke:var(--tinta)}
+.p-principios .i-azul{stroke:var(--azul)}
+.p-principios .i-suave{stroke:var(--tinta);stroke-opacity:.35;stroke-width:1.3}
+.p-principios .i-punto{fill:var(--tinta)}
+.p-principios .i-centro{fill:var(--azul)}
+@media (max-width:720px){
+  .p-principios{grid-template-columns:1fr;gap:1.3rem}
+  .p-principios li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:.15rem 1rem}
+  .p-principios svg{grid-row:span 2;margin:0}
+}
+
+/* El aforismo y la pregunta */
+.p-aforismo{margin:clamp(3rem,7vw,4rem) 0 0;padding:clamp(1.5rem,4vw,2.1rem) 0;border-block:1px solid var(--regla);text-align:center;font:italic 300 clamp(1.75rem,4.4vw,2.55rem)/1.22 var(--serif);color:var(--tinta);text-wrap:balance}
+.p-aforismo span{color:var(--azul)}
+.p-pregunta{margin:1.5rem auto 0;text-align:center;font:400 1.125rem/1.55 var(--serif);color:var(--tinta-2);text-wrap:balance}
+.p-pregunta a{color:var(--azul);text-underline-offset:.2em}
+.p-pregunta a:hover{color:var(--tinta)}
+
+/* La invitación a la lectura a fondo: una ventana a la noche de /datosyprocesos */
+.p-invitacion{max-width:980px;margin:clamp(4.5rem,10vw,6.5rem) auto 0;padding:0 var(--margen)}
+.p-tarjeta{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);overflow:hidden;background:var(--blanco);border:1px solid var(--regla);border-radius:4px;color:var(--tinta);text-decoration:none;box-shadow:0 30px 64px -44px rgba(18,17,43,.6);transition:transform .4s var(--curva),box-shadow .4s var(--curva)}
+.p-tarjeta:hover{transform:translateY(-3px);box-shadow:0 38px 74px -40px rgba(18,17,43,.65)}
+.p-noche{position:relative;min-height:300px;background:var(--noche)}
+.p-noche svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+.p-tarjeta-texto{padding:clamp(1.6rem,4vw,2.75rem);display:flex;flex-direction:column;justify-content:center}
+.p-tarjeta-texto .p-seccion{text-align:left}
+.p-tarjeta h2{margin:.55rem 0 0;font:500 clamp(2.5rem,5vw,3.5rem)/1 var(--marca);font-variation-settings:"opsz" 72;color:var(--tinta);transition:color .25s}
+.p-tarjeta p{margin:.9rem 0 0;font:400 1.0625rem/1.6 var(--serif);color:var(--tinta-2)}
+.p-leer{align-self:flex-start;display:inline-flex;align-items:center;gap:.6em;margin-top:1.6rem;padding:.9rem 1.3rem;border-radius:2px;background:var(--tinta);color:var(--papel);font:500 .8125rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;transition:background-color .25s}
+.p-leer span{display:inline-block;transition:transform .3s var(--curva)}
+.p-tarjeta:hover .p-leer{background:var(--azul);color:#fff}
+.p-tarjeta:hover .p-leer span{transform:translateX(4px)}
+.p-tarjeta:hover h2{color:var(--azul)}
+@media (max-width:720px){.p-tarjeta{grid-template-columns:1fr}.p-noche{min-height:220px}}
+@media (prefers-reduced-motion:no-preference){.p-noche .centella{animation:titila 3.8s ease-in-out var(--d,0s) infinite}}
+@keyframes titila{0%,100%{opacity:var(--o,.8)}50%{opacity:.1}}
+
+/* Conversemos */
+.p-conversemos{margin:clamp(4.5rem,10vw,6.5rem) 0 0;padding:clamp(3.25rem,7vw,4.75rem) var(--margen);background:var(--hondo);border-top:1px solid var(--regla);text-align:center}
+.p-conversemos h2{margin:.7rem auto 0;max-width:30rem;font:400 clamp(1.9rem,4.4vw,2.7rem)/1.15 var(--serif);color:var(--tinta)}
+.p-conversemos>p:not(.p-seccion):not(.p-acciones){margin:.9rem auto 0;max-width:32rem;color:var(--tinta-2)}
+.p-conversemos .p-acciones{justify-content:center;margin-top:1.8rem}
+
+/* Pie, en la noche de la lectura a fondo */
+.p-pie{padding:3.25rem var(--margen) 3rem;background:var(--noche);color:var(--noche-tinta);text-align:center}
+.p-pie .marca-firma{width:min(55%,190px);margin:0 auto 1.4rem;color:var(--noche-oro)}
+.p-sello{margin:0 0 1.2rem;font:italic 300 1.375rem/1.45 var(--serif);color:#fff}
+.p-pie-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.4rem;margin:0 0 .9rem;padding:0;list-style:none;font:400 .75rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.p-pie-menu li{margin:0}
+.p-pie-menu a{display:inline-flex;align-items:center;min-height:44px;color:var(--noche-tinta);text-decoration:none}
+.p-pie-menu a:hover{color:var(--noche-oro)}
+.p-pie>p:last-child{margin:0;font:300 .9375rem/1.6 var(--sans);color:var(--noche-suave)}
+.p-pie :focus-visible{outline-color:var(--noche-oro)}
+
+/* Lo que entra al bajar: una sola vez, y solo si el lector no pidió menos movimiento */
+@media (prefers-reduced-motion:no-preference){
+  .revela .por-revelar{opacity:0;transform:translateY(18px);transition:opacity 1s var(--curva) var(--retraso,0s),transform 1s var(--curva) var(--retraso,0s)}
+  .revela .por-revelar.visto{opacity:1;transform:none}
+  .revela .por-revelar .dibuja{stroke-dashoffset:1}
+  .revela .por-revelar.visto .dibuja{stroke-dashoffset:0;transition:stroke-dashoffset 1.5s var(--curva) calc(var(--retraso,0s) + .35s)}
+}
+
+@media print{
+  .p-salto,.p-acciones,.p-menu,.p-leer{display:none!important}
+  .p-tarjeta,.p-linea{box-shadow:none}
+  .p-pie{background:none;color:var(--tinta)}
+}
+

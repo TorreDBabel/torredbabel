@@ -4,13 +4,21 @@
 - Textos: skill `voz-maestro-babel`. Aspecto: skill `estilo-libro-subrayado`.
 - Lo público no usa lenguaje religioso ni referencias a One Piece: la idea de Babel se explica desde la filosofía.
   Sin autobombo: ni elogios a la empresa ni a Alex.
-- La portada (`src/pages/index.astro` + `src/styles/noche.css`, registro Noche clara) es copia exacta del
-  artefacto aprobado https://claude.ai/artifact/HFjH4CdTu5KDdfQRmXSPDA. Si se cambia, cambie primero el
-  artefacto, cópielo aquí y compruebe que se ven igual a 1440, 768 y 390 px (con movimiento reducido,
-  el cielo queda quieto y la comparación es exacta). En la copia, el bloque `.contacto` y su guion se
-  reemplazan por `<Formulario />` (`src/components/Formulario.astro`, el mismo bloque con `action=`).
-- Contacto: el formulario envía por FormSubmit a contacto@torredbabel.com; la portada y `/contacto/`
-  lo comparten, y las páginas interiores enlazan a `/contacto/`. No vuelva a poner `mailto:` como única
+- El sitio funciona como Ecos: una portada corta y la lectura a fondo aparte.
+  - La portada (`/`: `src/pages/index.astro`, `src/portada/`, `src/layouts/Portada.astro`, registro
+    «Portada clara») es copia exacta del artefacto https://claude.ai/artifact/3F9pXH7RNbqATt3BKGysgi:
+    qué ofrecemos y cómo, en una lectura de un minuto, e invitación a `/datosyprocesos`.
+    Se copia con `herramientas/copiar-portada.py`.
+  - La lectura a fondo (`/datosyprocesos`: `src/pages/datosyprocesos.astro` + `src/styles/noche.css`,
+    registro Noche clara) es copia exacta del artefacto https://claude.ai/artifact/HFjH4CdTu5KDdfQRmXSPDA.
+    Se copia con `herramientas/copiar-noche.py`; el bloque `.contacto` y su guion se reemplazan por
+    `<Formulario />` (`src/components/Formulario.astro`, el mismo bloque con `action=`).
+  - Si se cambia cualquiera de las dos, cambie primero el artefacto, cópielo aquí y compruebe que se ven
+    igual a 1440, 768 y 390 px con movimiento reducido (`herramientas/preparar.py`, `mirar.cjs` y
+    `diferencia.py`; pasos en el README). Publique cada artefacto desde su propia ruta de archivo:
+    publicar desde una ruta ya usada reemplaza el artefacto que salió de ella.
+- Contacto: el formulario envía por FormSubmit a contacto@torredbabel.com; `/datosyprocesos` y
+  `/contacto/` lo comparten, y la portada y las páginas interiores enlazan a `/contacto/`. No vuelva a poner `mailto:` como única
   vía de contacto. Pide solo lo necesario y lleva la autorización de la Ley 1581 de 2012.
 - No se publican el NIT ni el teléfono en ninguna página.
 - Las páginas interiores comparten cabecera y pie (`marco.css`); el interior de cada pieza lleva su registro.
