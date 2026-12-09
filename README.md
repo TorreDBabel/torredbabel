@@ -341,10 +341,16 @@ un maestro frente a otra tradición. El número 1, «La segunda flecha» (el Bud
   a copiar. Las fotografías y la imagen para compartir están en `public/ecos-<número>/`. En el artefacto las
   imágenes van incrustadas y en el sitio son archivos, así que un cambio de estilo o de guion se aplica igual
   en los dos lugares (así se hizo el hilo de lectura del 9 de diciembre de 2026).
-- **Suscripción.** Usa FormSubmit, como el formulario de contacto: cada suscripción llega a
+- **Suscripción.** Desde el 9 de diciembre de 2026 no usa FormSubmit (ese día respondía «Server Error»).
+  La recibe la aplicación web de Google Apps Script «Ecos · Suscripción», en la cuenta
+  babeltran@torredbabel.com: guarda cada suscripción en la hoja «Ecos · Suscriptores» de Google Drive
+  (fecha, correo, nombre, autorización, página y estado; no repite correos) y avisa a
   contacto@torredbabel.com con el asunto «Nueva suscripción a Ecos». Pide solo el correo (el nombre es
-  opcional) y la autorización de la Ley 1581 de 2012. Si FormSubmit pide activar el formulario para esta
-  página, se activa igual que el de contacto.
+  opcional) y la autorización de la Ley 1581 de 2012. El guion envía el formulario como texto plano, para
+  que el navegador no pida permiso previo a Google; sin guion, el formulario va a la aplicación web y vuelve
+  a `/ecos-buda/gracias/`. El código de la aplicación está en `herramientas/ecos-suscripcion.gs`: si se
+  cambia, se pega en el editor de Apps Script y se publica una versión nueva de la misma implementación,
+  para que la dirección no cambie. Para dar de baja a alguien, se cambia su «Estado» a «Baja» en la hoja.
 - **Mayúsculas.** GitHub Pages distingue mayúsculas en las direcciones. Si alguien escribe `/ecos-Buda`, la
   página 404 lo lleva a `/ecos-buda/`.
 

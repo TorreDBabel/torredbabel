@@ -38,10 +38,8 @@
     <p class="ecos-rotulo">Suscríbase</p>
     <h2 class="ecos-sus-titulo" id="t-suscribir">Reciba Ecos cada quince días</h2>
     <p class="ecos-sus-clave">Cada número pone a un maestro frente a otra tradición. Le avisamos cuando sale, con el enlace para leerlo. Solo eso.</p>
-    <form class="ecos-form" id="s-form" action="https://formsubmit.co/contacto@torredbabel.com" method="post" accept-charset="UTF-8" aria-labelledby="t-suscribir" data-ajax="https://formsubmit.co/ajax/contacto@torredbabel.com">
-      <input type="hidden" name="_subject" value="Nueva suscripción a Ecos">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://torredbabel.com/ecos-buda/gracias/">
+    <form class="ecos-form" id="s-form" action="https://script.google.com/macros/s/AKfycbzu9CeBN_YYE7RG2w-yE7sIbzw8PtFaSd2xl9BVQsIGUJC_23mFE-KgXKT06cp9FYkI/exec" method="post" accept-charset="UTF-8" aria-labelledby="t-suscribir" data-ajax="https://script.google.com/macros/s/AKfycbzu9CeBN_YYE7RG2w-yE7sIbzw8PtFaSd2xl9BVQsIGUJC_23mFE-KgXKT06cp9FYkI/exec">
+      <input type="hidden" name="_formulario" value="html">
       <div class="ecos-campos">
         <div class="ecos-campo">
           <label for="s-correo">Su correo</label>
@@ -56,7 +54,7 @@
       <div class="ecos-autorizacion">
         <input id="s-autorizacion" name="autorizacion" type="checkbox" value="Sí. Autorizo a Torre D. Babel S.A.S. a usar mi correo solo para avisarme de los nuevos números de Ecos, conforme a la Ley 1581 de 2012." required aria-describedby="s-a-autorizacion s-e-autorizacion">
         <label for="s-autorizacion">Autorizo a Torre D. Babel S.A.S. a usar mi correo solo para avisarme de los nuevos números de Ecos, conforme a la Ley 1581 de 2012.</label>
-        <span class="ecos-ayuda" id="s-a-autorizacion">Sus datos viajan por FormSubmit, un servicio externo que opera fuera de Colombia, que los entrega a nuestro correo y guarda una copia. No los compartimos con nadie. Puede darse de baja cuando quiera y, para conocer, corregir o borrar sus datos o revocar esta autorización, basta escribir a contacto@torredbabel.com. También puede acudir a la Superintendencia de Industria y Comercio.</span>
+        <span class="ecos-ayuda" id="s-a-autorizacion">Sus datos se guardan en una hoja de cálculo de Torre D. Babel en Google Workspace, un servicio de Google que opera fuera de Colombia. No los compartimos con nadie. Puede darse de baja cuando quiera y, para conocer, corregir o borrar sus datos o revocar esta autorización, basta escribir a contacto@torredbabel.com. También puede acudir a la Superintendencia de Industria y Comercio.</span>
         <span class="ecos-error" id="s-e-autorizacion" data-error="autorizacion"></span>
       </div>
       <div class="ecos-trampa" aria-hidden="true"><label for="s-trampa">Deje este campo vacío</label><input id="s-trampa" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
@@ -72,8 +70,9 @@
     <p class="ecos-sus-pie">Ecos · Revista quincenal de divulgación filosófica · Vol. 1, núm. 1, diciembre de 2026 · Bogotá<br>Edita <a href="https://torredbabel.com/">Torre D. Babel S.A.S.</a> · Licencia <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es">CC BY-NC 4.0</a> · Correcciones: contacto@torredbabel.com</p>
   </div>
   <script>
-  // Suscripción a Ecos. Con guion, el correo sale por FormSubmit sin dejar la página; sin guion, el formulario
-  // va a FormSubmit (que pide confirmar que no es un robot) y vuelve a /ecos-buda/gracias/.
+  // Suscripción a Ecos. La recibe la aplicación web «Ecos · Suscripción» (Google Apps Script), que la guarda en
+  // la hoja «Ecos · Suscriptores» y avisa a contacto@torredbabel.com. Con guion se envía sin dejar la página
+  // (como texto plano, para no pedir permiso previo al navegador); sin guion, el formulario vuelve a /ecos-buda/gracias/.
   (() => {
     const f = document.getElementById('s-form');
     if (!f || !window.fetch || !window.FormData) return;
@@ -104,16 +103,15 @@
       if (dato('_honey')) { listo(dato('email')); return; }
       f.dataset.enviando = 'sí'; boton.setAttribute('aria-disabled', 'true'); boton.textContent = 'Enviando…'; estado.textContent = 'Registrando su suscripción…';
       const cuerpo = {
-        email: dato('email'), nombre: dato('nombre') || '—', autorizacion: dato('autorizacion'),
-        pagina: location.origin + location.pathname, fecha: new Date().toISOString().slice(0, 10),
-        _subject: dato('_subject'), _template: 'table', _captcha: 'false', _replyto: dato('email'),
+        email: dato('email'), nombre: dato('nombre'), autorizacion: dato('autorizacion'),
+        pagina: location.origin + location.pathname,
       };
       let bien = false;
       const corte = window.AbortController ? new AbortController() : null, reloj = corte && setTimeout(() => corte.abort(), 20000);
       try {
-        const r = await fetch(f.dataset.ajax, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(cuerpo), signal: corte ? corte.signal : undefined });
+        const r = await fetch(f.dataset.ajax, { method: 'POST', body: JSON.stringify(cuerpo), signal: corte ? corte.signal : undefined });
         const j = await r.json().catch(() => ({}));
-        bien = r.ok && String(j.success) === 'true';
+        bien = r.ok && j.ok === true;
       } catch (err) { bien = false; }
       clearTimeout(reloj);
       delete f.dataset.enviando; boton.removeAttribute('aria-disabled'); boton.textContent = 'Suscribirme';
