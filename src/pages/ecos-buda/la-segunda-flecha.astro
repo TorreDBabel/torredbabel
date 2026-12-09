@@ -1,0 +1,38 @@
+---
+// Ecos, número 1: «La segunda flecha», el Buda, Epicteto y los encuentros entre la India y Grecia.
+// Interior en el mundo visual de la India antigua (algodón blanco, añil, laca y oro); mapas propios con datos
+// de Natural Earth; fotografías con su crédito y licencia en el pie (public/ecos-buda/img/).
+// Copia del artefacto «Ecos · Revista de divulgación filosófica» (https://claude.ai/artifact/GGxNXi6hLQt8A8bRxdcyMP).
+import Ecos from '../../layouts/Ecos.astro';
+import '@fontsource-variable/imbue/opsz.css';
+import '@fontsource/bitter/300.css';
+import '@fontsource/bitter/400.css';
+import '@fontsource/bitter/300-italic.css';
+import '@fontsource/outfit/300.css';
+import '@fontsource/outfit/400.css';
+import '@fontsource/outfit/500.css';
+import '@fontsource/chivo-mono/400.css';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/500.css';
+import '@fontsource/instrument-sans/600.css';
+import '@fontsource/spectral/300.css';
+import '@fontsource/spectral/400.css';
+import '@fontsource/spectral/500.css';
+import '@fontsource/spectral/300-italic.css';
+import '@fontsource/spectral/400-italic.css';
+import '@fontsource/cardo/400.css';
+import estilo from '../../ecos/buda/articulo.css?raw';
+import cuerpo from '../../ecos/buda/articulo.html?raw';
+---
+<Ecos
+  titulo="La segunda flecha · Ecos · Torre D. Babel"
+  descripcion="Un maestro del Ganges y un estoico del Epiro dijeron casi lo mismo sobre el dolor. El Buda, Epicteto y los encuentros entre la India y Grecia."
+  estilo={estilo}
+  tema="#12112b"
+  tipo="article"
+  fecha="2026-12-08"
+>
+  <Fragment set:html={cuerpo} />
+</Ecos>

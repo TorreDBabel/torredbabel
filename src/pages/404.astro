@@ -9,4 +9,14 @@ import Base from '../layouts/Base.astro';
       <p style="margin-top: 1.5rem">Puede volver a la <a href="/">portada</a> o ver los <a href="/articulos">artículos</a>.</p>
     </div>
   </section>
+  <script is:inline>
+  // GitHub Pages distingue mayúsculas: /ecos-Buda no es /ecos-buda. Si la dirección pedida tiene mayúsculas,
+  // se prueba una vez la misma en minúsculas (la versión decodificada evita dar vueltas con la eñe).
+  (() => {
+    let ruta;
+    try { ruta = decodeURIComponent(location.pathname); } catch (e) { return; }
+    const baja = ruta.toLowerCase();
+    if (baja !== ruta) location.replace(encodeURI(baja) + location.search + location.hash);
+  })();
+  </script>
 </Base>

@@ -37,6 +37,7 @@ repositorio.
 | `src/content/articulos/` | Un archivo `.md` por artículo. Cada uno es una página propia |
 | `src/pages/demos/index.astro` | La página de demos |
 | `src/clases/` y `src/layouts/Clase.astro` | Los laboratorios de clase, uno por sesión (ver «Laboratorios de clase») |
+| `src/ecos/` y `src/layouts/Ecos.astro` | Ecos, la revista de divulgación filosófica, un número por carpeta (ver «Ecos») |
 | `src/layouts/Noche.astro` | Plantilla del registro Noche clara: letras y estilo de la portada |
 | `src/layouts/NocheMarco.astro` | Cabecera, pie y apertura corta de las páginas de contacto |
 | `src/layouts/Base.astro` | Plantilla de las páginas interiores: cabecera, pie y datos para buscadores |
@@ -288,6 +289,33 @@ seguir el curso lección por lección:
 - Los laboratorios de Programación corren Python en el navegador con Pyodide 0.26.4, que la página
   descarga de cdn.jsdelivr.net la primera vez (unos 10 MB). El código de los estudiantes no sale
   de su navegador.
+
+## Ecos, la revista de divulgación filosófica
+
+Ecos es la revista de divulgación filosófica de Torre D. Babel. Sale cada quince días y cada número pone a
+un maestro frente a otra tradición. El número 1, «La segunda flecha» (el Buda y los filósofos), vive en
+`torredbabel.com/ecos-buda/`.
+
+| Dirección | Qué es |
+| --- | --- |
+| `/ecos-buda/` | Portada del número: encabezado de Ecos, sumario, qué es Ecos y suscripción |
+| `/ecos-buda/la-segunda-flecha/` | El artículo |
+| `/ecos-buda/gracias/` | Agradecimiento de la suscripción para quien navega sin guion (no sale en los buscadores) |
+
+- **Sin la cabecera ni el pie del sitio.** Así lo decidió Alex en diciembre de 2026: el encabezado es solo el
+  nombre de la revista y el pie es la suscripción. Torre D. Babel aparece como editor en la última línea.
+- **Cada número tiene el aspecto de la cultura que visita.** El número 1 usa el blanco de algodón, el añil,
+  la laca y el oro de la India antigua. El nombre ECOS va en Imbue, la didona condensada libre más cercana a
+  la letra del logo TORRE·D·BABEL.
+- **Archivos.** El estilo y el cuerpo de cada página están en `src/ecos/<número>/` y son copia del artefacto
+  «Ecos · Revista de divulgación filosófica» (https://claude.ai/artifact/GGxNXi6hLQt8A8bRxdcyMP): se corrigen allá y se vuelven
+  a copiar. Las fotografías y la imagen para compartir están en `public/ecos-<número>/`.
+- **Suscripción.** Usa FormSubmit, como el formulario de contacto: cada suscripción llega a
+  contacto@torredbabel.com con el asunto «Nueva suscripción a Ecos». Pide solo el correo (el nombre es
+  opcional) y la autorización de la Ley 1581 de 2012. Si FormSubmit pide activar el formulario para esta
+  página, se activa igual que el de contacto.
+- **Mayúsculas.** GitHub Pages distingue mayúsculas en las direcciones. Si alguien escribe `/ecos-Buda`, la
+  página 404 lo lleva a `/ecos-buda/`.
 
 ## Comandos
 

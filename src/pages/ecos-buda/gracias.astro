@@ -1,0 +1,27 @@
+---
+// Ecos · gracias por suscribirse. Aquí vuelve FormSubmit cuando alguien se suscribe sin guion
+// (con guion, el agradecimiento aparece en la misma página). No sale en los buscadores.
+import Ecos from '../../layouts/Ecos.astro';
+import '@fontsource-variable/imbue/opsz.css';
+import '@fontsource/bitter/400.css';
+import '@fontsource/bitter/300-italic.css';
+import '@fontsource/chivo-mono/400.css';
+import estilo from '../../ecos/buda/portada.css?raw';
+---
+<Ecos
+  titulo="Suscripción registrada · Ecos · Torre D. Babel"
+  descripcion="Su suscripción a Ecos, revista de divulgación filosófica de Torre D. Babel, quedó registrada."
+  estilo={estilo + '.ecos-gracias-pagina{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}.ecos-volver{margin-top:2.25rem!important;font:400 .8125rem/1.4 var(--n-mono);letter-spacing:.08em;text-transform:uppercase}.ecos-volver a{color:var(--n-fuerte);text-underline-offset:.35em;text-decoration-color:var(--n-azul)}'}
+  indexar={false}
+>
+  <div class="tb-noche ecos-gracias-pagina">
+    <div class="tb-cielo" aria-hidden="true"></div>
+    <main id="contenido" class="ecos-bandera">
+      <p class="ecos-rotulo">Revista de divulgación filosófica</p>
+      <p class="ecos-nombre" aria-hidden="true">Ecos</p>
+      <h1 class="ecos-sus-titulo">Su suscripción quedó registrada.</h1>
+      <p class="ecos-lema">Le avisaremos cuando salga el próximo número. Si no ve el aviso en su bandeja de entrada, revise la carpeta de correo no deseado.</p>
+      <p class="ecos-volver"><a href="/ecos-buda/">Volver a Ecos</a></p>
+    </main>
+  </div>
+</Ecos>
