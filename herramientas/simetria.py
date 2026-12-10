@@ -40,9 +40,12 @@ JS = r"""
     if (el.matches(A_PROPOSITO)) continue;                                 // excepciones a propósito (ver arriba)
     const r = caja(el);
     const grande = r.width > 260;
-    const padre = el.parentElement; if (!padre) continue;
+    // si la caja de arriba lo envuelve justo (un enlace alrededor del logo), se mide la caja que contiene a esa
+    let pieza = el, padre = el.parentElement;
+    while (padre && padre !== document.body) { const q = caja(padre); if (Math.abs(q.width - r.width) > 2 || Math.abs(q.height - r.height) > 2) break; pieza = padre; padre = padre.parentElement; }
+    if (!padre) continue;
     const sp = getComputedStyle(padre);
-    const hermanos = [...padre.children].filter(c => c !== el && visible(c));
+    const hermanos = [...padre.children].filter(c => c !== pieza && visible(c));
     const enFila = (sp.display.includes('flex') && !sp.flexDirection.startsWith('column')) || sp.display.includes('grid');
     const c = contenido(padre);
     let horizontal = null, vertical = null;

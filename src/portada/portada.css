@@ -46,7 +46,7 @@ p{text-wrap:pretty}
 .p-menu li{margin:0}
 .p-menu a{display:inline-flex;align-items:center;min-height:44px;color:var(--tinta-2);text-decoration:none}
 .p-menu a:hover{color:var(--azul)}
-@media (max-width:640px){.p-cabeza nav{justify-content:center}.p-menu{justify-content:center;gap:0 1.1rem}}
+@media (max-width:720px){.p-cabeza nav{flex-direction:column}.p-menu{justify-content:center;gap:0 1.1rem}}
 
 /* El héroe: el gráfico, el lema y lo que ofrecemos, en una pantalla */
 .p-heroe{max-width:calc(1200px + 2 * var(--margen));margin:0 auto;padding:clamp(1.75rem,4vw,3.25rem) var(--margen) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:1.5rem clamp(2rem,5vw,4.5rem);align-items:center}

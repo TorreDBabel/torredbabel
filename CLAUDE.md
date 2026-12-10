@@ -31,6 +31,7 @@
 - Simetría: todo logo, ícono, foto o dibujo queda centrado en la caja que lo contiene, a lo ancho y a lo alto.
   Si va encima del texto, ambos se centran en el eje de la caja; si va al lado, se centra en la altura del texto
   y la fila lleva el mismo aire arriba y abajo. Los dibujos de tarjetas hermanas comparten la línea de suelo.
+  En toda cabecera, cuando el menú ya no cabe al lado del logo, logo y menú se apilan centrados.
   Antes de entregar, `herramientas/simetria.py` a 390, 768 y 1440 px no debe avisar nada (pasos en el README).
 - Cada laboratorio de clase nuevo se publica aquí, en `/<curso><sesión en dos cifras>`
   (`/masvalendatos03`, `/diseñometricas03`), con `src/layouts/Clase.astro`: sin cabecera ni pie de
