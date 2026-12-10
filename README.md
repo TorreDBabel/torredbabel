@@ -45,6 +45,21 @@ de la portada quedan quietos y la comparación es exacta. El 9 de diciembre de 2
 0 % en los tres anchos. Cada artefacto se publica desde su propia ruta de archivo: publicar desde una ruta
 que ya se usó para otro artefacto lo reemplaza.
 
+**Simetría.** Cada logo, ícono, foto o dibujo va centrado en la caja que lo contiene, a lo ancho y a lo alto:
+encima del texto, los dos sobre el eje de la caja; al lado del texto, a media altura del texto y con el mismo
+aire arriba y abajo de la fila. Los dibujos de tarjetas hermanas comparten la línea de suelo, aunque eso deje
+uno más bajo que otro dentro de su marco. Para comprobarlo en todas las páginas:
+
+```bash
+npm run build && npx astro preview --port 4329 &
+rutas=$(cd dist && find . -name index.html | sed 's|^\.||; s|index.html$||' | sort)
+for ancho in 390 768 1440; do python3 herramientas/simetria.py http://localhost:4329 $ancho $rutas; done
+```
+
+Debe dar «0 descentradas» en todas (requiere `pip install playwright` y `playwright install chromium`). La
+marca de fin de artículo y el ornamento sobre la cita destacada se apartan a propósito y el guion no los mide.
+El 9 de diciembre de 2026 las 33 páginas dieron 0 en los tres anchos.
+
 ## Qué hay en el proyecto
 
 | Ruta | Qué es |

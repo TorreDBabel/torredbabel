@@ -28,6 +28,10 @@
 - No se publican el NIT ni el teléfono en ninguna página.
 - Las páginas interiores comparten cabecera y pie (`marco.css`); el interior de cada pieza lleva su registro.
 - Los logos están en `public/marcas/` y se pintan con máscara CSS: el color lo pone el estilo, no el archivo.
+- Simetría: todo logo, ícono, foto o dibujo queda centrado en la caja que lo contiene, a lo ancho y a lo alto.
+  Si va encima del texto, ambos se centran en el eje de la caja; si va al lado, se centra en la altura del texto
+  y la fila lleva el mismo aire arriba y abajo. Los dibujos de tarjetas hermanas comparten la línea de suelo.
+  Antes de entregar, `herramientas/simetria.py` a 390, 768 y 1440 px no debe avisar nada (pasos en el README).
 - Cada laboratorio de clase nuevo se publica aquí, en `/<curso><sesión en dos cifras>`
   (`/masvalendatos03`, `/diseñometricas03`), con `src/layouts/Clase.astro`: sin cabecera ni pie de
   Torre D. Babel y sin el nombre del docente (ni en la firma ni en el pie); el pie solo lleva el
