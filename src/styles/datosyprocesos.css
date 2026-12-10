@@ -69,7 +69,7 @@ mark{background:none;color:inherit}
 .epigrafe p{margin:0;font:italic 300 1.6rem/1.4 var(--serif);color:var(--tinta-fuerte)}
 .epigrafe footer{margin-top:.9rem;text-wrap:balance;font:400 .8125rem/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--tinta-suave)}
 .epigrafe cite{font-style:italic;text-transform:none;letter-spacing:0}
-.seccion{margin:6rem 0 1.5rem;font:500 2.75rem/1.05 var(--titular);font-variation-settings:"opsz" 72;letter-spacing:.03em;text-transform:uppercase;color:var(--tinta-fuerte)}
+.seccion{margin:6rem 0 1.5rem;text-align:center;font:500 2.75rem/1.05 var(--titular);font-variation-settings:"opsz" 72;letter-spacing:.03em;text-transform:uppercase;color:var(--tinta-fuerte)}
 .seccion::before{content:attr(data-num);display:block;margin-bottom:.6rem;font:400 .8125rem/1 var(--mono);letter-spacing:.08em;color:var(--tinta-suave)}
 .aforismo{margin:3.5rem auto 0;text-align:center;font:italic 300 2.25rem/1.25 var(--serif);color:var(--tinta-fuerte);text-wrap:balance}
 .figura{max-width:var(--col-ancha);margin:4.5rem auto}
@@ -131,7 +131,7 @@ sup a{font:500 .7em/1 var(--sans);text-decoration:none;padding:.3em .25em;color:
 .menu li{margin:0}
 .menu a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--tinta)}
 .menu a:hover{color:var(--acento)}
-@media (max-width:960px){.cabecera nav{flex-direction:column}.menu{justify-content:center}}
+.cabecera nav{flex-direction:column}.menu{justify-content:center}
 .salto{position:absolute;left:1rem;top:-6rem;z-index:5;padding:.6rem 1rem;background:var(--tinta-fuerte);color:var(--fondo);font:500 1rem/1 var(--sans);text-decoration:none}
 .salto:focus{top:1rem;color:var(--fondo)}
 
@@ -369,7 +369,7 @@ sup a{font:500 .7em/1 var(--sans);text-decoration:none;padding:.3em .25em;color:
 /* Notas y pie */
 .notas{position:relative;z-index:1;background:var(--fondo-hondo);border-top:1px solid var(--regla);padding:3.5rem var(--margen) 4rem;margin-top:7rem}
 .notas>*{max-width:var(--col-texto);margin-inline:auto}
-.notas h2{margin-block:0 1.5rem;font:500 2.5rem/1.1 var(--titular);font-variation-settings:"opsz" 72;letter-spacing:.03em;text-transform:uppercase;color:var(--tinta-fuerte)}
+.notas h2{margin-block:0 1.5rem;text-align:center;font:500 2.5rem/1.1 var(--titular);font-variation-settings:"opsz" 72;letter-spacing:.03em;text-transform:uppercase;color:var(--tinta-fuerte)}
 .notas details{border-top:1px solid var(--regla)}
 .notas details:last-of-type{border-bottom:1px solid var(--regla)}
 .notas summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1rem 0;font:500 1.15rem/1.35 var(--sans);color:var(--tinta-fuerte)}

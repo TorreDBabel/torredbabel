@@ -8,8 +8,8 @@
 .marco-menu li{margin:0}
 .marco-menu a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:#3a332a}
 .marco-menu a:hover,.marco-menu a[aria-current="page"]{color:#9b2226}
-/* Cuando la cabecera se apila, logo y menú van centrados */
-@media (max-width:720px){.marco-cab nav{flex-direction:column}.marco-menu{justify-content:center}}
+/* Logo y menú van apilados y centrados */
+.marco-cab nav{flex-direction:column}.marco-menu{justify-content:center}
 .marco-torre,.marco-firma{display:block;background-color:currentColor;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;max-width:100%}
 .marco-torre{-webkit-mask-image:url(/marcas/torre.png);mask-image:url(/marcas/torre.png);aspect-ratio:2048/366}
 .marco-firma{-webkit-mask-image:url(/marcas/firma.png);mask-image:url(/marcas/firma.png);aspect-ratio:1306/558}

@@ -129,8 +129,8 @@ sup a{font:500 .7em/1 var(--sans);text-decoration:none;padding:.3em .25em;color:
 .menu li{margin:0}
 .menu a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--tinta)}
 .menu a:hover{color:var(--acento)}
-/* Cuando la cabecera se apila, logo y menú van centrados */
-@media (max-width:720px){.cabecera nav{flex-direction:column}.menu{justify-content:center}}
+/* Logo y menú van apilados y centrados */
+.cabecera nav{flex-direction:column}.menu{justify-content:center}
 .salto{position:absolute;left:1rem;top:-6rem;z-index:5;padding:.6rem 1rem;background:var(--tinta-fuerte);color:var(--fondo);font:500 1rem/1 var(--sans);text-decoration:none}
 .salto:focus{top:1rem;color:var(--fondo)}
 
