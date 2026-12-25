@@ -335,13 +335,16 @@ seguir el curso lección por lección:
 
 Ecos es la revista de divulgación filosófica de Torre D. Babel. Sale cada quince días y cada número pone a
 un maestro frente a otra tradición. El número 1, «La segunda flecha» (el Buda y los filósofos), vive en
-`torredbabel.com/ecos-buda/`.
+`torredbabel.com/ecos-buda/`; el número 2, «El corazón inquieto» (Cristo y los filósofos, 25 de diciembre de
+2026), en `torredbabel.com/ecos-cristo/`.
 
 | Dirección | Qué es |
 | --- | --- |
 | `/ecos-buda/` | Portada del número: el gráfico de las dos flechas, una lectura de un minuto, la invitación al artículo y la suscripción |
 | `/ecos-buda/la-segunda-flecha/` | El artículo |
-| `/ecos-buda/gracias/` | Agradecimiento de la suscripción para quien navega sin guion (no sale en los buscadores) |
+| `/ecos-buda/gracias/` | Agradecimiento de la suscripción para quien navega sin guion (no sale en los buscadores); sirve a todos los números |
+| `/ecos-cristo/` | Portada del número 2: el gráfico de las búsquedas que se calman al llegar, la lectura de un minuto, la invitación y la suscripción |
+| `/ecos-cristo/el-corazon-inquieto/` | El artículo del número 2 |
 
 - **Sin la cabecera ni el pie del sitio, sobre blanco.** Así lo decidió Alex en diciembre de 2026: el
   encabezado es solo el nombre de la revista y el pie es la suscripción. Torre D. Babel aparece como editor
@@ -349,13 +352,17 @@ un maestro frente a otra tradición. El número 1, «La segunda flecha» (el Bud
 - **La portada es corta.** Primero un gráfico; después una lectura de un minuto que deje una reflexión a
   quien no siga leyendo, y una invitación al artículo para quien quiera ir a fondo.
 - **Cada número tiene el aspecto de la cultura que visita.** El número 1 usa el blanco de algodón, el añil,
-  la laca y el oro de la India antigua. El nombre ECOS va en Imbue, la didona condensada libre más cercana a
-  la letra del logo TORRE·D·BABEL.
+  la laca y el oro de la India antigua; el número 2, los mosaicos de las primeras comunidades cristianas de
+  Galilea (oro de tesela, azul del lago, verde de olivo) y el rojo de rúbrica para las palabras de Jesús. El
+  nombre ECOS va en Imbue, la didona condensada libre más cercana a la letra del logo TORRE·D·BABEL.
 - **Archivos.** El estilo y el cuerpo de cada página están en `src/ecos/<número>/` y son copia del artefacto
   «Ecos · Revista de divulgación filosófica» (https://claude.ai/artifact/GGxNXi6hLQt8A8bRxdcyMP): se corrigen allá y se vuelven
   a copiar. Las fotografías y la imagen para compartir están en `public/ecos-<número>/`. En el artefacto las
   imágenes van incrustadas y en el sitio son archivos, así que un cambio de estilo o de guion se aplica igual
-  en los dos lugares (así se hizo el hilo de lectura del 9 de diciembre de 2026).
+  en los dos lugares (así se hizo el hilo de lectura del 9 de diciembre de 2026). El número 2 tiene su propio
+  artefacto, «Ecos · Número 2 · El corazón inquieto» (https://claude.ai/artifact/Tp76ekPPkpH2ZZfzaWZgAX), sin
+  fotografías: mapas, láminas y ornamentos son SVG en línea. Su estilo parte del del número 1 y le pone encima
+  el del número 2; los enlaces son relativos en el artefacto y absolutos en el sitio.
 - **Suscripción.** Desde el 9 de diciembre de 2026 no usa FormSubmit (ese día respondía «Server Error»).
   La recibe la aplicación web de Google Apps Script «Ecos · Suscripción», en la cuenta
   babeltran@torredbabel.com: guarda cada suscripción en la hoja «Ecos · Suscriptores» de Google Drive

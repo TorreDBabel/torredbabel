@@ -17,8 +17,10 @@ interface Props {
   imagen?: string;
   /** false en páginas que no deben salir en los buscadores (la de gracias). */
   indexar?: boolean;
+  /** Número de la revista al que pertenece el artículo. */
+  numero?: string;
 }
-const { titulo, descripcion, estilo, tema = '#ffffff', tipo = 'website', fecha, imagen = '/ecos-buda/compartir.png', indexar = true } = Astro.props;
+const { titulo, descripcion, estilo, tema = '#ffffff', tipo = 'website', fecha, imagen = '/ecos-buda/compartir.png', indexar = true, numero = '1' } = Astro.props;
 const canonica = new URL(Astro.url.pathname, Astro.site);
 const imagenAbsoluta = new URL(imagen, Astro.site);
 const editor = { '@type': 'Organization', name: SITIO.razonSocial, url: Astro.site?.toString() };
@@ -27,7 +29,7 @@ const datos = {
   '@context': 'https://schema.org',
   ...(tipo === 'article'
     ? { '@type': 'Article', headline: titulo, description: descripcion, datePublished: fecha, image: imagenAbsoluta.toString(),
-        inLanguage: SITIO.idioma, publisher: editor, isPartOf: { '@type': 'PublicationIssue', issueNumber: '1', isPartOf: revista } }
+        inLanguage: SITIO.idioma, publisher: editor, isPartOf: { '@type': 'PublicationIssue', issueNumber: numero, isPartOf: revista } }
     : { ...revista, description: descripcion, url: canonica.toString() }),
 };
 ---

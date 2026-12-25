@@ -1,0 +1,34 @@
+---
+// Ecos, número 2: «El corazón inquieto», la palabra de Cristo y sus ecos en la filosofía: el origen del 25 de diciembre,
+// los pueblos que buscaron, los ecos de Heráclito a Tolstói y el corazón inquieto de Agustín. Mundo visual de los mosaicos
+// de Galilea; mapas propios con datos de Natural Earth; láminas tipográficas de inscripciones, sin fotografías.
+// Copia del artefacto «Ecos · Número 2 · El corazón inquieto» (https://claude.ai/artifact/Tp76ekPPkpH2ZZfzaWZgAX).
+import Ecos from '../../layouts/Ecos.astro';
+import '@fontsource-variable/imbue/opsz.css';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/500.css';
+import '@fontsource/instrument-sans/600.css';
+import '@fontsource/spectral/300.css';
+import '@fontsource/spectral/400.css';
+import '@fontsource/spectral/500.css';
+import '@fontsource/spectral/300-italic.css';
+import '@fontsource/spectral/400-italic.css';
+import '@fontsource/cardo/400.css';
+import '@fontsource/cardo/400-italic.css';
+import '@fontsource/cardo/700.css';
+import estilo from '../../ecos/cristo/articulo.css?raw';
+import cuerpo from '../../ecos/cristo/articulo.html?raw';
+---
+<Ecos
+  titulo="El corazón inquieto · Ecos · Torre D. Babel"
+  descripcion="La palabra de Cristo y sus ecos en la filosofía: el origen del 25 de diciembre, los pueblos que buscaron a tientas al mismo Dios y el corazón inquieto de Agustín."
+  estilo={estilo}
+  tipo="article"
+  fecha="2026-12-25"
+  numero="2"
+  imagen="/ecos-cristo/compartir.png"
+>
+  <Fragment set:html={cuerpo} />
+</Ecos>
