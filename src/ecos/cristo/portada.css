@@ -201,3 +201,16 @@ body{margin:0;background:#fff;color:var(--e-tinta);font:400 19px/1.7 var(--e-tex
 .e-obra figcaption{max-width:32em;margin:22px auto 0}
 .e-obra-nota{display:block;font:italic 400 clamp(16px,2.2vw,18px)/1.5 var(--e-texto);color:var(--e-tinta2);text-wrap:balance}
 .e-obra-ficha{display:block;margin-top:8px;font:400 12.5px/1.5 var(--e-sans);color:var(--e-gris)}
+
+/* Del Sermón del Monte: cuatro frases bajo el cuadro, en rojo como la palabra de Jesús en el artículo */
+.e-sermon{max-width:640px;margin:clamp(1.9rem,4.6vw,2.8rem) auto 0;padding:0 max(5vw,18px);text-align:center}
+.e-sermon-rotulo{margin:0 0 12px;font:600 11.5px/1.3 var(--e-sans);letter-spacing:.26em;text-indent:.26em;text-transform:uppercase;color:var(--e-laca)}
+.e-sermon ol{list-style:none;margin:0;padding:0}
+.e-sermon li{padding:15px 0 14px;border-top:1px solid var(--e-regla)}
+.e-sermon li:last-child{border-bottom:1px solid var(--e-regla)}
+.e-sermon q{display:block;quotes:"«" "»";font:italic 400 clamp(18px,2.4vw,20.5px)/1.45 var(--e-texto);color:var(--e-laca);text-wrap:balance}
+.e-sermon cite{display:block;margin-top:5px;font:500 11.5px/1.4 var(--e-sans);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--e-gris)}
+
+/* El icono del Sinaí en la tarjeta: un nicho de arco, como en las iglesias de Oriente */
+.e-foto img.e-icono{max-width:176px;aspect-ratio:600/995;object-fit:cover;object-position:50% 0;border-radius:999px 999px 4px 4px;background:var(--e-algodon);box-shadow:0 0 0 1px var(--e-oro),0 0 0 6px #fff,0 0 0 7px var(--e-regla),0 16px 32px -22px rgba(37,36,64,.5)}
+@media (max-width:640px){.e-foto img.e-icono{max-width:140px}}

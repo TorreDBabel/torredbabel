@@ -1692,3 +1692,38 @@ sup a:hover {
 @media (max-width:860px){.obra-poema{grid-template-columns:1fr}}
 
 @media (max-width:560px){.obra-texto .espejo{grid-template-columns:1fr;gap:0}}
+
+/* Griego frente a español: la palabra de Jesús va en rojo, como en el resto del artículo */
+.espejo [lang=grc]{font-family:var(--griego);color:var(--gris)}
+.espejo.rubrica-es span:not([lang]){color:var(--rubrica)}
+.poema-nota{max-width:33em;margin:22px auto 0;font:400 14px/1.6 var(--sans);color:var(--tinta-suave);text-wrap:pretty}
+.poema:has(.espejo[class*=rubrica]){max-width:660px;padding-left:14px;padding-right:14px}
+.poema:has(.espejo[class*=rubrica]) .espejo{max-width:630px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);font-size:16.5px}
+@media (max-width:560px){.poema:has(.espejo[class*=rubrica]) .espejo{grid-template-columns:1fr}}
+.par-sub{text-wrap:balance}
+
+/* Par estrecho: dos obras altas dentro de la columna de texto */
+.par-obras.estrecho{max-width:600px;margin-left:auto;margin-right:auto}
+#o-bautismo{max-width:660px;margin-left:auto;margin-right:auto}
+
+/* Galería: filas de alturas iguales; 3 + 3 en pantalla, 2 + 2 + 2 en teléfono */
+.galeria{margin:60px auto 68px}
+.galeria-fila{display:flex;flex-wrap:wrap;column-gap:clamp(16px,2.6vw,30px);row-gap:0}
+.galeria-fila .par-obra{margin-bottom:34px}
+.galeria-fila .par-obra figcaption{margin-top:14px}
+.galeria .obra-titulo{font-size:17px;line-height:1.3}
+.galeria .obra-datos{font-size:12.5px}
+.salto{display:none;flex-basis:100%;height:0}
+@media (min-width:641px){.salto-p{display:block}}
+.galeria-notas{display:grid;grid-template-columns:1fr 1fr;gap:12px 44px;max-width:860px;margin:6px auto 0;padding-top:26px;border-top:1px solid var(--regla);text-align:left}
+.galeria-notas p{margin:0;font:400 14.5px/1.6 var(--sans);color:var(--tinta-suave)}
+.galeria-notas b{font-weight:600;color:var(--tinta)}
+.galeria-notas .galeria-pie{grid-column:1/-1;margin-top:8px;font-size:13px;color:var(--gris);text-align:center}
+@media (max-width:640px){
+  .galeria-fila{column-gap:14px}
+  .galeria-fila .par-obra{flex:var(--a) 1 14px;width:auto;margin-bottom:28px}
+  .galeria-fila .par-obra .obra-marco{max-width:none;padding:6px}
+  .salto-t{display:block}
+  .galeria .obra-titulo{font-size:15.5px}
+  .galeria-notas{grid-template-columns:1fr}
+}
