@@ -343,7 +343,7 @@ un maestro frente a otra tradición. El número 1, «La segunda flecha» (el Bud
 | `/ecos-buda/` | Portada del número: el gráfico de las dos flechas, una lectura de un minuto, la invitación al artículo y la suscripción |
 | `/ecos-buda/la-segunda-flecha/` | El artículo |
 | `/ecos-buda/gracias/` | Agradecimiento de la suscripción para quien navega sin guion (no sale en los buscadores); sirve a todos los números |
-| `/ecos-cristo/` | Portada del número 2: el gráfico de las búsquedas que se calman al llegar, la lectura de un minuto, la invitación y la suscripción |
+| `/ecos-cristo/` | Portada del número 2: el San Agustín de Botticelli, la lectura de un minuto, el gráfico de las búsquedas que se calman al llegar, la invitación y la suscripción |
 | `/ecos-cristo/el-corazon-inquieto/` | El artículo del número 2 |
 
 - **Sin la cabecera ni el pie del sitio, sobre blanco.** Así lo decidió Alex en diciembre de 2026: el
@@ -360,9 +360,12 @@ un maestro frente a otra tradición. El número 1, «La segunda flecha» (el Bud
   a copiar. Las fotografías y la imagen para compartir están en `public/ecos-<número>/`. En el artefacto las
   imágenes van incrustadas y en el sitio son archivos, así que un cambio de estilo o de guion se aplica igual
   en los dos lugares (así se hizo el hilo de lectura del 9 de diciembre de 2026). El número 2 tiene su propio
-  artefacto, «Ecos · Número 2 · El corazón inquieto» (https://claude.ai/artifact/Tp76ekPPkpH2ZZfzaWZgAX), sin
-  fotografías: mapas, láminas y ornamentos son SVG en línea. Su estilo parte del del número 1 y le pone encima
-  el del número 2; los enlaces son relativos en el artefacto y absolutos en el sitio.
+  artefacto, «Ecos · Número 2 · El corazón inquieto» (https://claude.ai/artifact/Tp76ekPPkpH2ZZfzaWZgAX): mapas,
+  láminas y ornamentos son SVG en línea, y las pinturas, el mosaico y las fotografías (el Botticelli de la portada y
+  las once obras del artículo, del 28 de diciembre de 2026) son JPEG en `arte/` dentro del artefacto y en
+  `public/ecos-cristo/arte/` en el sitio. Sus créditos y licencias están en «Sobre esta pieza → Arte, fotografías
+  y poemas». Su estilo parte del del número 1 y le pone encima el del número 2; los enlaces son relativos en el
+  artefacto y absolutos en el sitio.
 - **Suscripción.** Desde el 9 de diciembre de 2026 no usa FormSubmit (ese día respondía «Server Error»).
   La recibe la aplicación web de Google Apps Script «Ecos · Suscripción», en la cuenta
   babeltran@torredbabel.com: guarda cada suscripción en la hoja «Ecos · Suscriptores» de Google Drive

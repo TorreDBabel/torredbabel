@@ -1632,3 +1632,63 @@ sup a:hover {
 .destacado svg{width:38px;height:18px;margin-left:-26px}
 .colofon svg{width:84px;height:84px}
 .cuerpo > .destacado{color:var(--tinta)}
+
+/* ==========================================================================
+   Arte, fotografías y poemas
+   Cada obra va en un marco de lámina (filete de oro, aire blanco) y su cartela
+   centrada: autor en rúbrica, título en cursiva, datos, una nota y el crédito.
+   ========================================================================== */
+.obra{margin:56px auto 64px;text-align:center}
+.cuerpo > .ancha{--w:min(960px,calc(100vw - 2 * max(5vw, 18px)));margin-left:calc((100% - var(--w)) / 2);margin-right:calc((100% - var(--w)) / 2)}
+@media (min-width:1260px){.cuerpo > .ancha{grid-column:1/-1;width:100%;max-width:960px;margin-left:auto;margin-right:auto;justify-self:center}}
+.obra-marco{margin:0 auto;padding:10px;background:#fff;border:1px solid var(--oro);outline:1px solid var(--regla);outline-offset:5px;box-shadow:var(--sombra-lamina)}
+.obra-marco img{display:block;width:100%;height:auto;background:var(--regla-suave)}
+.obra.vertical .obra-marco{max-width:460px}
+.obra.estrecha .obra-marco{max-width:360px}
+.obra figcaption,.par-obra figcaption{max-width:36em;margin:24px auto 0;font:400 14.5px/1.55 var(--sans);color:var(--gris);text-align:center;text-wrap:pretty}
+.obra-autor{display:block;margin-bottom:5px;font:600 11.5px/1.3 var(--sans);letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;color:var(--rubrica)}
+.obra-titulo{display:block;font:italic 400 21px/1.3 var(--texto);color:var(--tinta)}
+.obra-datos{display:block;margin-top:4px;font:400 13px/1.45 var(--sans);color:var(--gris)}
+.obra-nota{display:block;margin-top:12px;font:400 15px/1.6 var(--sans);color:var(--tinta-suave)}
+.obra-credito{display:block;margin-top:8px;font:400 12px/1.4 var(--sans);color:var(--gris)}
+
+/* Pares: dos obras hermanas a la misma altura (el ancho de cada una es proporcional a su forma) */
+.par-obras{margin:60px auto 68px}
+.par-cab{text-align:center;margin-bottom:28px}
+.par-sub{display:block;margin-top:2px;font:italic 400 19px/1.4 var(--texto);color:var(--tinta-suave)}
+.par-fila{display:flex;align-items:flex-start;gap:clamp(20px,4vw,48px)}
+.par-obra{flex:var(--a) 1 22px;min-width:0;margin:0;text-align:center}
+.par-rotulo{display:block;margin-bottom:14px;font:600 12px/1 var(--sans);letter-spacing:.32em;text-indent:.32em;text-transform:uppercase;color:var(--rubrica)}
+.par-obra figcaption{margin-top:22px}
+@media (max-width:640px){
+  .par-fila{flex-direction:column;align-items:center;gap:48px}
+  .par-obra{flex:none;width:100%}
+  .par-obra .obra-marco{max-width:460px}
+}
+
+/* Poemas: una página aparte dentro de la página */
+.poema{position:relative;max-width:600px;margin:64px auto 68px;padding:36px clamp(16px,5vw,40px) 30px;text-align:center;border-top:1px solid var(--oro);border-bottom:1px solid var(--oro)}
+.cuerpo > .poema{justify-self:center;width:100%}
+.poema-orn{position:absolute;top:-13px;left:50%;width:26px;height:26px;margin-left:-19px;padding:0 6px;box-sizing:content-box;background:#fff}
+.poema-rotulo{margin:0 0 10px;font:600 11.5px/1.3 var(--sans);letter-spacing:.26em;text-indent:.26em;text-transform:uppercase;color:var(--rubrica)}
+.poema-intro{max-width:31em;margin:0 auto 22px;font:400 15px/1.55 var(--sans);color:var(--gris);text-wrap:balance}
+.versos{display:inline-block;margin:0;text-align:left;font:italic 400 19px/1.62 var(--texto);color:var(--tinta)}
+.versos span{display:block;padding-left:1.2em;text-indent:-1.2em}
+.versos .estrofa{margin-top:.85em}
+.poema footer{margin-top:22px;font:500 11.5px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+.poema footer cite,.obra-pie cite{font-style:italic;text-transform:none;letter-spacing:.02em;font-size:13px}
+.espejo{display:grid;grid-template-columns:1fr 1fr;gap:3px 28px;max-width:540px;margin:0 auto;text-align:left;font:400 17.5px/1.5 var(--texto);color:var(--tinta)}
+.espejo [lang=la]{font-family:var(--griego);font-style:italic;color:var(--gris)}
+@media (max-width:560px){.espejo,.obra-texto .espejo{grid-template-columns:1fr;gap:0}.espejo span:not([lang]){margin-bottom:.6em}.versos{font-size:16.5px}}
+
+/* Una obra al lado de su texto: la imagen se centra en la altura del texto */
+.obra-poema{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:clamp(28px,5vw,60px);margin:64px auto 72px}
+.obra-poema > .obra{margin:0}
+.obra-poema .obra-marco{max-width:440px}
+.obra-texto > p{margin:0 0 1em}
+.obra-texto .espejo{grid-template-columns:max-content minmax(0,1fr);margin:4px 0 14px;max-width:none;font-size:16.5px}
+.obra-texto .obra-pie{font:500 11.5px/1.55 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gris);text-align:center}
+.obra-texto > p:last-child{margin-bottom:0}
+@media (max-width:860px){.obra-poema{grid-template-columns:1fr}}
+
+@media (max-width:560px){.obra-texto .espejo{grid-template-columns:1fr;gap:0}}

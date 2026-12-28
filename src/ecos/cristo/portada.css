@@ -193,3 +193,11 @@ body{margin:0;background:#fff;color:var(--e-tinta);font:400 19px/1.7 var(--e-tex
 .e-tarjeta:hover h3{color:var(--e-laca)}
 @media (max-width:640px){.e-foto .medallon{max-width:150px}}
 .e-progreso span{background:linear-gradient(90deg,var(--e-indigo) 0%,var(--e-laca) 52%,var(--e-oro) 100%)}
+
+/* La obra de la portada: el gesto antes que la palabra */
+.e-obra{margin:clamp(1.75rem,5vw,3rem) auto 0;padding:0 max(5vw,18px);max-width:760px;text-align:center}
+.e-obra-marco{padding:clamp(6px,1.4vw,10px);background:#fff;border:1px solid var(--e-oro);outline:1px solid var(--e-regla);outline-offset:5px;box-shadow:0 18px 40px -28px rgba(37,36,64,.38),0 2px 6px -4px rgba(37,36,64,.1)}
+.e-obra-marco img{display:block;width:100%;height:auto;background:var(--e-algodon)}
+.e-obra figcaption{max-width:32em;margin:22px auto 0}
+.e-obra-nota{display:block;font:italic 400 clamp(16px,2.2vw,18px)/1.5 var(--e-texto);color:var(--e-tinta2);text-wrap:balance}
+.e-obra-ficha{display:block;margin-top:8px;font:400 12.5px/1.5 var(--e-sans);color:var(--e-gris)}
